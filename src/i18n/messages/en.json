@@ -6,11 +6,13 @@
   "common": {
     "skipToContent": "Skip to content",
     "languageSwitch": "Change language",
-    "homeLink": "Huurbaken home"
+    "homeLink": "Huurbaken home",
+    "onThisPage": "On this page"
   },
   "pages": {
     "home": "Home",
     "sell": "Sell your property",
+    "thanks": "Thank you",
     "howItWorks": "How it works",
     "whatWeBuy": "What we buy",
     "about": "About us",
@@ -150,7 +152,7 @@
         },
         {
           "title": "You choose the date",
-          "text": "Transfer in two weeks or in six months, whatever fits your plans best."
+          "text": "Transfer in three weeks or in six months, whatever fits your plans best."
         },
         {
           "title": "Any condition",
@@ -184,24 +186,6 @@
     "faq": {
       "eyebrow": "Questions",
       "title": "Frequently asked questions",
-      "items": [
-        {
-          "q": "Do my tenants have to leave?",
-          "a": "No. We buy with the tenants in place. Leases continue unchanged and your tenants keep all their rights."
-        },
-        {
-          "q": "What does selling to Huurbaken cost me?",
-          "a": "Nothing. Our offer is free and without obligation, and you pay no agent fees. The buyer's costs at the notary are for us."
-        },
-        {
-          "q": "How do you decide on the price?",
-          "a": "We look at the location, the current rents, the condition of the building and recent sales nearby. With every offer we explain how we arrived at it."
-        },
-        {
-          "q": "How quickly can the sale be completed?",
-          "a": "You have an offer within 48 hours. After that, the transfer at the notary can happen in as little as two weeks, or later if you prefer."
-        }
-      ],
       "more": "See all questions"
     },
     "finalCta": {
@@ -210,5 +194,567 @@
       "cta": "Request a free offer",
       "call": "Prefer to talk?"
     }
+  },
+  "sell": {
+    "eyebrow": "Free offer",
+    "title": "Get a free offer for your rented property",
+    "lead": "Answer a few questions about your property. It takes about 2 minutes, and we'll contact you within one working day.",
+    "asideTitle": "What happens next",
+    "asideSteps": [
+      "We review your details, usually the same day.",
+      "We call you with a few questions and plan the next step.",
+      "Within 48 hours you get a written offer. You decide, without obligation."
+    ],
+    "trust": ["Free and without obligation", "No agent fees", "Your details stay with us"],
+    "callTitle": "Prefer to talk?",
+    "callText": "Call us on working days between 9:00 and 18:00."
+  },
+  "form": {
+    "label": "Request a free offer",
+    "steps": ["Your property", "Your plans", "Your details"],
+    "stepOf": "Step {current} of {total}",
+    "next": "Next",
+    "back": "Back",
+    "submit": "Send my request",
+    "sending": "Sending…",
+    "optional": "optional",
+    "fields": {
+      "type": {
+        "label": "What would you like to sell?"
+      },
+      "units": {
+        "label": "How many rental units?",
+        "hint": "Apartments, houses and commercial units together."
+      },
+      "location": {
+        "label": "Where is the property?",
+        "hint": "Postal code and city, for example 10115 Berlin."
+      },
+      "occupancy": {
+        "label": "Is the property rented out?",
+        "options": {
+          "full": "Yes, fully rented",
+          "partial": "Partly rented",
+          "vacant": "No, it's empty"
+        }
+      },
+      "timeline": {
+        "label": "When would you like to sell?",
+        "options": {
+          "asap": "As soon as possible",
+          "3months": "Within 3 months",
+          "6months": "Within 6 months",
+          "exploring": "I'm just exploring"
+        }
+      },
+      "rent": {
+        "label": "Total rent per month (€)",
+        "hint": "Rent excluding service costs, all units together. An estimate is fine."
+      },
+      "message": {
+        "label": "Anything else we should know?",
+        "placeholder": "For example the year of construction, recent renovations or the tenancy situation."
+      },
+      "name": {
+        "label": "Full name"
+      },
+      "email": {
+        "label": "Email address"
+      },
+      "phone": {
+        "label": "Phone number",
+        "hint": "We like to call for a short introduction."
+      },
+      "consent": {
+        "label": "I agree that Huurbaken may contact me about selling my property. Read our {privacy}.",
+        "privacyLink": "privacy policy"
+      }
+    },
+    "errors": {
+      "chooseType": "Choose the type of property.",
+      "chooseOne": "Choose one of the options.",
+      "units": "Enter the number of units (1 or more).",
+      "location": "Enter the postal code and city.",
+      "rent": "Enter an amount in euros.",
+      "tooLong": "This is too long.",
+      "name": "Enter your name.",
+      "email": "Enter a valid email address, like name@example.com.",
+      "phone": "Enter a valid phone number.",
+      "consent": "Please agree so we can contact you.",
+      "invalid": "Check this field."
+    },
+    "honeypot": "Leave this field empty",
+    "privacyNote": "We only use your details to contact you about your property."
+  },
+  "thanks": {
+    "title": "Thank you, we've received your request",
+    "lead": "One of our acquisition managers will contact you within one working day to talk about your property.",
+    "demo": "This is a demo site: your request was checked and logged on the server, not sent anywhere.",
+    "home": "Back to the home page",
+    "faq": "Read the FAQ"
+  },
+  "howItWorks": {
+    "eyebrow": "How it works",
+    "title": "From first contact to payment, step by step",
+    "lead": "Selling rented property to Huurbaken takes five steps. You always know what happens next, who does it and how long it takes.",
+    "cta": "Start with step 1",
+    "stepsTitle": "The five steps",
+    "steps": [
+      {
+        "title": "You tell us about your property",
+        "time": "2 minutes",
+        "text": "Fill in the short form or call us. We ask for the type of property, the location, the number of units and whether it's rented. That's enough to start."
+      },
+      {
+        "title": "A short introductory call",
+        "time": "Within 1 working day",
+        "text": "One of our acquisition managers calls you. We talk about the leases, the condition of the building and your plans, and agree which documents we need."
+      },
+      {
+        "title": "Your written offer",
+        "time": "Within 48 hours",
+        "text": "We assess the property from the documents, often without a visit. If we do need to see it, we plan one short visit together with your tenants. You get a written offer that explains how we arrived at the price."
+      },
+      {
+        "title": "Checks and the purchase contract",
+        "time": "2 to 4 weeks",
+        "text": "After you accept, we check the documents and the notary drafts the purchase contract. You get the draft at least two weeks before signing, so you can read it calmly or have it checked."
+      },
+      {
+        "title": "Notary, payment and handover",
+        "time": "On the date you choose",
+        "text": "You sign at the notary. As soon as the notary confirms that everything is in place, the purchase price is paid into your account. We inform your tenants, take over the deposits and collect the rent from then on."
+      }
+    ],
+    "documentsTitle": "What we need from you",
+    "documentsLead": "Don't have everything at hand? No problem. We start with what you have and help you request the rest.",
+    "documents": [
+      "A list of the tenants and their current rents",
+      "Copies of the lease agreements",
+      "The latest service charge statement",
+      "The energy certificate (Energieausweis)",
+      "Floor plans or a calculation of the living area",
+      "A recent extract from the land register (Grundbuch)",
+      "For apartments: the declaration of division and recent minutes of the owners' meetings"
+    ],
+    "priceTitle": "How we calculate our offer",
+    "priceLead": "No black box. With every offer we show you the numbers behind it.",
+    "priceFactors": [
+      {
+        "title": "Location",
+        "text": "The city, the neighborhood and how the area is developing."
+      },
+      {
+        "title": "Current rents",
+        "text": "What the tenants pay now, compared with the local rent index (Mietspiegel)."
+      },
+      {
+        "title": "Condition",
+        "text": "Maintenance that is overdue, and what the building needs in the coming years."
+      },
+      {
+        "title": "Recent sales",
+        "text": "What comparable rented properties nearby have sold for."
+      }
+    ],
+    "costsTitle": "Who pays what",
+    "costsLead": "The amount in our offer is what you receive, minus only the costs that belong to you as the seller.",
+    "costsHead": ["Cost", "Paid by"],
+    "costs": [
+      {
+        "item": "Agent fee",
+        "who": "Nobody: there is no agent"
+      },
+      {
+        "item": "Notary and land register for the purchase",
+        "who": "Huurbaken"
+      },
+      {
+        "item": "Real estate transfer tax (Grunderwerbsteuer)",
+        "who": "Huurbaken"
+      },
+      {
+        "item": "Paying off an existing mortgage, and any early repayment fee",
+        "who": "You, as the seller"
+      }
+    ]
+  },
+  "whatWeBuy": {
+    "eyebrow": "What we buy",
+    "title": "Rented property of every size, in any condition",
+    "lead": "From one rented apartment to a portfolio of buildings: we buy with the tenants in place, anywhere in Germany.",
+    "types": {
+      "apartment": [
+        "From studios to family apartments",
+        "Also with index-linked or stepped rent",
+        "Single units in a building with an owners' association"
+      ],
+      "house": [
+        "Detached, semi-detached and terraced houses",
+        "Also two-family houses",
+        "Long-term tenants are welcome"
+      ],
+      "building": [
+        "From 3 to more than 100 units",
+        "Mixed use with shops or offices",
+        "Also partly empty or in need of renovation"
+      ],
+      "portfolio": [
+        "Several properties in different cities",
+        "One offer for everything, or one per property",
+        "One process and one closing date"
+      ]
+    },
+    "situationsTitle": "Situations we often see",
+    "situationsLead": "Many owners think their property is hard to sell. For us, it usually isn't.",
+    "situations": [
+      {
+        "title": "Inherited property",
+        "text": "You inherited a rented property, maybe together with others, and want to settle it simply."
+      },
+      {
+        "title": "Rent well below market",
+        "text": "Long-term tenants with old leases are no problem. We take them into account fairly in our offer."
+      },
+      {
+        "title": "Rent arrears or conflicts",
+        "text": "A difficult tenancy is a reason for you to sell, not a reason for us to say no."
+      },
+      {
+        "title": "Overdue maintenance",
+        "text": "Roof, windows or heating need work? We buy the property as it is."
+      },
+      {
+        "title": "Partly empty",
+        "text": "Some units vacant, the rest rented: we buy the whole building."
+      },
+      {
+        "title": "Done with being a landlord",
+        "text": "Retirement, moving abroad or simply less hassle. We take it from here."
+      }
+    ],
+    "areasTitle": "Where we buy",
+    "areasLead": "Anywhere in Germany. Most of our purchases are in and around these cities:",
+    "areas": [
+      "Berlin",
+      "Hamburg",
+      "Leipzig",
+      "Dresden",
+      "Dortmund",
+      "Essen",
+      "Düsseldorf",
+      "Cologne",
+      "Hanover",
+      "Frankfurt"
+    ],
+    "notTitle": "What we don't buy",
+    "not": [
+      "Building plots without a building",
+      "Holiday homes",
+      "Purely commercial property, such as offices or warehouses",
+      "Buildings that are still under construction"
+    ]
+  },
+  "about": {
+    "eyebrow": "About us",
+    "title": "The buyer we would want to sell to ourselves",
+    "lead": "Huurbaken buys rented homes directly from their owners. We keep the leases as they are, pay a fair price and do what we say.",
+    "storyTitle": "Our story",
+    "story": [
+      "Huurbaken started in 2014 in Berlin. Both founders had sold rented apartments themselves and found it slow and uncertain: buyers wanted empty homes, agents wanted viewings, and tenants were worried.",
+      "So they started the buyer they had been looking for. One that buys with the tenants in place, makes a clear offer quickly and pays on the agreed date.",
+      "Today a team of 40 people works from Berlin and Düsseldorf. We have bought more than 1,850 rented homes and manage them ourselves, for the long term."
+    ],
+    "valuesTitle": "What we promise",
+    "values": [
+      {
+        "title": "Tenants stay",
+        "text": "We take over every lease as it is. We don't buy to empty buildings or to push tenants out with luxury renovations."
+      },
+      {
+        "title": "Clear numbers",
+        "text": "Every offer comes with the calculation behind it, so you can see exactly how we arrived at the price."
+      },
+      {
+        "title": "Our word counts",
+        "text": "The price in our offer is the price at the notary, unless the documents show something we didn't know about."
+      },
+      {
+        "title": "In it for the long term",
+        "text": "We keep the homes we buy and maintain them. Your tenants get a landlord who stays."
+      }
+    ],
+    "teamTitle": "Who you'll talk to",
+    "teamLead": "You have one contact person, from the first call all the way to the notary.",
+    "team": [
+      {
+        "name": "Katharina Vogel",
+        "role": "Co-founder and managing director"
+      },
+      {
+        "name": "Jan de Boer",
+        "role": "Co-founder and managing director"
+      },
+      {
+        "name": "Lena Hoffmann",
+        "role": "Head of acquisitions"
+      },
+      {
+        "name": "Pieter Smit",
+        "role": "Acquisition manager for Dutch-speaking owners"
+      }
+    ],
+    "demo": "Huurbaken and everyone on this page are fictional."
+  },
+  "faq": {
+    "eyebrow": "FAQ",
+    "title": "Frequently asked questions",
+    "lead": "Everything owners ask us before they sell. Can't find your question? Call or email us.",
+    "topics": "Topics",
+    "categories": [
+      {
+        "id": "selling",
+        "title": "Selling to Huurbaken",
+        "items": [
+          {
+            "q": "What kind of property do you buy?",
+            "a": "Rented apartments, houses, apartment buildings and portfolios anywhere in Germany. Fully rented, partly rented or empty, and in any condition."
+          },
+          {
+            "q": "Is your offer binding for me?",
+            "a": "No. Our offer is free and without obligation. You decide whether to accept it, and you can always say no."
+          },
+          {
+            "q": "Can I sell only part of my portfolio?",
+            "a": "Yes. We can make one offer for everything or a separate offer per property, so you choose what you sell."
+          },
+          {
+            "q": "Why sell to you instead of on the open market?",
+            "a": "With tenants in place, many private buyers lose interest and the sale can drag on for months. We specialize in rented property: we make a firm offer quickly, without financing conditions, and you choose the date."
+          }
+        ]
+      },
+      {
+        "id": "tenants",
+        "title": "Your tenants",
+        "items": [
+          {
+            "q": "Do my tenants have to leave?",
+            "a": "No. We buy with the tenants in place. Leases continue unchanged and your tenants keep all their rights.",
+            "featured": true
+          },
+          {
+            "q": "When do my tenants hear about the sale?",
+            "a": "That's up to you. Usually we inform them together after the contract is signed, with a letter that explains who we are and that nothing changes for them."
+          },
+          {
+            "q": "Will my tenants be bothered by viewings?",
+            "a": "Hardly. We assess from documents and need one short visit at most, which we plan with your tenants in advance."
+          },
+          {
+            "q": "What happens with the rent deposits?",
+            "a": "We take over the deposits together with the leases. The purchase contract states exactly how and when."
+          }
+        ]
+      },
+      {
+        "id": "price",
+        "title": "Price and costs",
+        "items": [
+          {
+            "q": "What does selling to Huurbaken cost me?",
+            "a": "Nothing. Our offer is free and without obligation, and you pay no agent fees. The buyer's costs at the notary are for us.",
+            "featured": true
+          },
+          {
+            "q": "How do you decide on the price?",
+            "a": "We look at the location, the current rents, the condition of the building and recent sales nearby. With every offer we explain how we arrived at it.",
+            "featured": true
+          },
+          {
+            "q": "Can the price change after the offer?",
+            "a": "Only if the documents show something important we didn't know about, such as a serious defect or different rents. If that happens, we explain it and you are free to stop."
+          },
+          {
+            "q": "Do I still have costs as the seller?",
+            "a": "Only for paying off an existing mortgage on the property, plus any early repayment fee your bank charges. We can help you request the figures from your bank."
+          }
+        ]
+      },
+      {
+        "id": "process",
+        "title": "Process and timing",
+        "items": [
+          {
+            "q": "How quickly can the sale be completed?",
+            "a": "You have an offer within 48 hours. After that, the transfer at the notary can happen in as little as three weeks, or later if you prefer.",
+            "featured": true
+          },
+          {
+            "q": "Which documents do I need?",
+            "a": "A list of tenants and rents, the leases, the latest service charge statement and the energy certificate are enough to start. We help you with the rest."
+          },
+          {
+            "q": "Who chooses the notary?",
+            "a": "We suggest a notary near the property and pay their fees. If you prefer another notary, that's fine too."
+          },
+          {
+            "q": "I live in the Netherlands or Belgium. Is that a problem?",
+            "a": "Not at all. Many of our sellers live abroad. We can talk in Dutch, and if you don't want to travel, you can sign at the notary through a power of attorney."
+          }
+        ]
+      }
+    ],
+    "moreTitle": "Didn't find your question?",
+    "moreText": "Call us on working days between 9:00 and 18:00, or send us an email. We answer within one working day.",
+    "contactCta": "Contact us"
+  },
+  "contact": {
+    "eyebrow": "Contact",
+    "title": "Talk to a person, not a call center",
+    "lead": "Questions about selling your rented property? Call, email or visit us. You get an answer within one working day.",
+    "phoneTitle": "Call us",
+    "emailTitle": "Email us",
+    "emailText": "We reply within one working day.",
+    "visitTitle": "Visit us",
+    "visitText": "By appointment only.",
+    "languages": "We speak Dutch, German and English.",
+    "offerTitle": "Want to know what your property is worth to us?",
+    "offerText": "The quickest way is our short form. It takes about 2 minutes, and you have an offer within 48 hours.",
+    "offerCta": "Request a free offer",
+    "tenantsTitle": "Are you a tenant in a building we bought?",
+    "tenantsText": "Your lease simply continues. For questions about your home, email us with your address and we'll put you in touch with the right person."
+  },
+  "privacy": {
+    "eyebrow": "Legal",
+    "title": "Privacy policy",
+    "lead": "How Huurbaken handles your personal data when you visit this website or ask us for an offer.",
+    "updated": "Last updated: 5 December 2026",
+    "sections": [
+      {
+        "id": "controller",
+        "title": "Who is responsible",
+        "body": [
+          "The controller under the General Data Protection Regulation (GDPR) is {company}, {address}. You can reach us at {email} or {phone}."
+        ]
+      },
+      {
+        "id": "demo",
+        "title": "This is a demo website",
+        "body": [
+          "Huurbaken is a fictional company. On this website, the details you enter in the offer form are only checked and written to the server log. They are not stored in a database, not emailed and not passed on. The sections below describe how a real Huurbaken would handle your data."
+        ]
+      },
+      {
+        "id": "form",
+        "title": "When you ask for an offer",
+        "body": ["When you fill in our form, we process:"],
+        "list": [
+          "details about your property: the type, number of units, location, whether it is rented, the total rent and your message",
+          "when you would like to sell",
+          "your name, email address and phone number"
+        ]
+      },
+      {
+        "id": "purpose",
+        "title": "Why we use your data",
+        "body": [
+          "We only use these details to contact you about selling your property and to prepare an offer. The legal basis is Art. 6(1)(b) GDPR (steps taken at your request before a contract) and your consent under Art. 6(1)(a) GDPR, which you give with the checkbox in the form and can withdraw at any time.",
+          "We never sell your data and never use it for advertising."
+        ]
+      },
+      {
+        "id": "hosting",
+        "title": "Hosting and server logs",
+        "body": [
+          "This website is hosted by Vercel Inc. in the United States. On every visit, the server automatically records technical data such as your IP address, the date and time, the page requested and your browser. We need this to run the website securely (Art. 6(1)(f) GDPR). Vercel processes this data on our behalf under a data processing agreement. Transfers to the United States are based on the EU-U.S. Data Privacy Framework."
+        ]
+      },
+      {
+        "id": "cookies",
+        "title": "Cookies",
+        "body": [
+          "We use one cookie: NEXT_LOCALE. It remembers the language you chose, so we can show the website in that language next time. It is kept for one year and contains nothing else. Because it is needed for a feature you asked for, it doesn't require consent (Section 25(2) TDDDG). We don't use cookies for statistics, tracking or advertising."
+        ]
+      },
+      {
+        "id": "external",
+        "title": "Fonts and photos",
+        "body": [
+          "Our fonts are served from our own server, and photos are loaded through our own server too. Your browser does not connect to Google, Unsplash or any other third party when you visit this website."
+        ]
+      },
+      {
+        "id": "retention",
+        "title": "How long we keep your data",
+        "body": [
+          "If no sale follows, we delete your details 12 months after our last contact, or sooner if you ask. If we buy your property, we keep the records the law requires us to keep, usually for six or ten years."
+        ]
+      },
+      {
+        "id": "rights",
+        "title": "Your rights",
+        "body": ["You have the right to:"],
+        "list": [
+          "see the data we hold about you",
+          "have incorrect data corrected",
+          "have your data deleted",
+          "restrict how we use your data",
+          "receive your data in a common format",
+          "object to processing based on our legitimate interests",
+          "withdraw your consent at any time, without affecting processing that happened before"
+        ]
+      },
+      {
+        "id": "complaints",
+        "title": "Questions and complaints",
+        "body": [
+          "To use any of these rights, or if you have questions, email {email}. You can also complain to a data protection authority, for example the Berlin Commissioner for Data Protection and Freedom of Information, which supervises us."
+        ]
+      }
+    ]
+  },
+  "imprint": {
+    "eyebrow": "Legal",
+    "title": "Imprint",
+    "lead": "Legal information about the provider of this website, as required by German law (Section 5 of the Digital Services Act, DDG).",
+    "updated": "Last updated: 5 December 2026",
+    "details": {
+      "provider": "Provider",
+      "represented": "Represented by the managing directors",
+      "contact": "Contact",
+      "register": "Commercial register",
+      "vat": "VAT ID (Section 27a UStG)",
+      "responsible": "Responsible for content (Section 18(2) MStV)"
+    },
+    "sections": [
+      {
+        "id": "disputes",
+        "title": "Consumer dispute resolution",
+        "body": [
+          "We are not willing or obliged to take part in dispute resolution proceedings before a consumer arbitration board."
+        ]
+      },
+      {
+        "id": "liability",
+        "title": "Liability for content and links",
+        "body": [
+          "We create the content of this website with care, but cannot guarantee that it is complete, correct and up to date. The operators of external websites we link to are responsible for their content."
+        ]
+      },
+      {
+        "id": "demo",
+        "title": "Demo notice",
+        "body": [
+          "Huurbaken is a fictional company, made for a web development challenge. All names, addresses, numbers and register entries on this website are placeholders."
+        ]
+      }
+    ]
+  },
+  "notFound": {
+    "eyebrow": "Error 404",
+    "title": "This page doesn't exist",
+    "lead": "The link may be wrong, or the page has moved. One of these pages might help:",
+    "home": "Back to the home page"
   }
 }

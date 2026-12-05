@@ -12,6 +12,7 @@ Built for the Marstark 24-hour build challenge. All content and data are fiction
 | Area      | Choice                                                                                                                  |
 | --------- | ----------------------------------------------------------------------------------------------------------------------- |
 | Framework | [Next.js 16](https://nextjs.org) (App Router, Cache Components), React 19, TypeScript                                   |
+| Forms     | React 19 server actions + [Zod 4](https://zod.dev) validation (shared by browser and server)                            |
 | Styling   | Tailwind CSS 4, [Lucide](https://lucide.dev) icons                                                                      |
 | Images    | Free [Unsplash](https://unsplash.com/license) photos, resized and served as AVIF/WebP by `next/image`                   |
 | i18n      | Built-in Next.js routing: `app/[lang]` root segment, `next/root-params`, JSON dictionaries, locale-detecting `proxy.ts` |
@@ -34,6 +35,31 @@ Everything on the home page points to one action: leaving your details.
 - On phones a "Get a free offer" bar stays at the bottom of the screen.
 
 Reviews, numbers and names are fictional test data.
+
+## The lead form
+
+The form at `/nl/verkopen` (`/en/sell`) is the site's main goal. It has three short steps: the property, the owner's plans, and contact details.
+
+- **Validation:** one Zod schema ([`src/lib/leads/schema.ts`](src/lib/leads/schema.ts)) runs in the browser before each step and again in the server action. Errors are shown next to the field, in the visitor's language, and focus moves to the first problem.
+- **Submission:** a Next.js server action ([`src/lib/leads/actions.ts`](src/lib/leads/actions.ts)) validates the lead and **logs it** (`[lead] new lead {...}` in the server or Vercel function logs), then redirects to the thank-you page. Nothing is emailed or stored: this is a demo with test data. A real site would save the lead or send it to a CRM at that point.
+- **Spam:** a hidden honeypot field plus a minimum fill-in time. Bots see the normal thank-you page, but their submission is dropped.
+- **Without JavaScript:** all steps show as one long form and the server action still validates and accepts it.
+- **Accessibility:** real labels, `aria-invalid` / `aria-describedby` on errors, grouped radio buttons, and focus moves to each new step's heading.
+
+## The other pages
+
+| Page (NL / EN)                                          | What's on it                                                                                              |
+| ------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
+| Zo werkt het / How it works                             | The five steps with timings, the documents we need, how the offer is calculated, who pays what            |
+| Wat wij kopen / What we buy                             | Each property type with a "Get an offer" link into the form, common situations, cities, what we don't buy |
+| Over ons / About                                        | Story, numbers, promises to owners and tenants, the (fictional) team                                      |
+| Veelgestelde vragen / FAQ                               | 16 questions in four topics. Questions marked `featured` also appear on the home page                     |
+| Contact                                                 | Phone, email and address, a way into the form, a note for tenants                                         |
+| Privacyverklaring / Privacy policy, Impressum / Imprint | GDPR privacy policy and the imprint German law requires (§ 5 DDG), both marked as demo                    |
+
+- Every page ends in a way to the lead form.
+- Company details (address, phone, register number…) live once in [`src/lib/site.ts`](src/lib/site.ts). Legal texts use placeholders like `{email}` that are filled from there.
+- **404:** unknown URLs get a real `404` status and a page that's fully rendered on the server ([`src/app/global-not-found.tsx`](src/app/global-not-found.tsx)). It holds both languages; a small inline script shows the one from the URL, and without JavaScript both are shown.
 
 ## Run locally
 
@@ -60,14 +86,19 @@ Open http://localhost:3000. You'll be redirected to `/nl` or `/en`.
 brand/               logo SVGs, favicon and app icons (source of truth)
 src/
   app/[lang]/        pages and the root layout, one tree for both languages
+  app/global-not-found.tsx  the 404 page
   app/icon.svg …     favicon / app icons served by Next.js
   components/
     home/            home page sections (hero, steps, what we buy, reviews, FAQ, …)
     layout/          header, mobile menu, footer, phone CTA bar
+    lead-form/       the 3-step lead form and its field components
     ui/              buttons, container, section heading
-    logo.tsx         renders the logo inline
+    page-header.tsx  the top band of every content page
+    legal-page.tsx   layout for the privacy policy and imprint
+    faq-list.tsx, final-cta.tsx, property-icon.tsx, logo.tsx   shared pieces
   i18n/              locale config, route map, dictionary loader, nl/en messages
   lib/               company details, property types, photo URLs
+  lib/leads/         lead schema (Zod) and the server action
   proxy.ts           redirects locale-less URLs to /nl or /en
 ```
 

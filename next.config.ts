@@ -6,6 +6,10 @@ const { rewrites, redirects } = localizedRouting();
 const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
+  experimental: {
+    // app/global-not-found.tsx: unknown URLs get a real 404 status and a fully rendered page.
+    globalNotFound: true,
+  },
   images: {
     // Free stock photos from Unsplash, resized and served as AVIF/WebP by next/image.
     formats: ["image/avif", "image/webp"],

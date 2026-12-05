@@ -1,7 +1,7 @@
 import { ArrowRight, Check, KeyRound } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import { PropertyIcon } from "@/components/home/property-icon";
+import { PropertyIcon } from "@/components/property-icon";
 import { Container } from "@/components/ui/container";
 import type { Dictionary } from "@/i18n/dictionaries";
 import { photos } from "@/lib/photos";

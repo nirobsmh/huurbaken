@@ -8,11 +8,11 @@ type Props = { href: string; label: string; note: string };
 
 /**
  * Phones only: keeps the one thing we want visitors to do a thumb's reach away.
- * Hidden on the form page itself.
+ * Hidden on the form page itself and its thank-you page.
  */
 export function MobileCtaBar({ href, label, note }: Props) {
   const pathname = usePathname();
-  if (pathname === href) return null;
+  if (pathname === href || pathname.startsWith(`${href}/`)) return null;
 
   return (
     <>

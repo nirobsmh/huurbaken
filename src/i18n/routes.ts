@@ -7,6 +7,7 @@ type Locale = "nl" | "en";
 export const pathnames = {
   home: { nl: "/", en: "/" },
   sell: { nl: "/verkopen", en: "/sell" },
+  thanks: { nl: "/verkopen/bedankt", en: "/sell/thank-you" },
   howItWorks: { nl: "/zo-werkt-het", en: "/how-it-works" },
   whatWeBuy: { nl: "/wat-wij-kopen", en: "/what-we-buy" },
   about: { nl: "/over-ons", en: "/about" },

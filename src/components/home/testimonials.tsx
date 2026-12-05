@@ -2,15 +2,7 @@ import { Star } from "lucide-react";
 import { Container } from "@/components/ui/container";
 import { SectionHeading } from "@/components/ui/section-heading";
 import type { Dictionary } from "@/i18n/dictionaries";
-
-function initials(name: string) {
-  return name
-    .split(" ")
-    .filter((part) => part[0] === part[0]?.toUpperCase())
-    .map((part) => part[0])
-    .slice(0, 2)
-    .join("");
-}
+import { initials } from "@/lib/initials";
 
 export function Testimonials({ dict }: { dict: Dictionary }) {
   const { testimonials } = dict.home;

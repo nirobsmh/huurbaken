@@ -1,6 +1,6 @@
 import { Benefits } from "@/components/home/benefits";
 import { FaqPreview } from "@/components/home/faq-preview";
-import { FinalCta } from "@/components/home/final-cta";
+import { FinalCta } from "@/components/final-cta";
 import { Hero } from "@/components/home/hero";
 import { PropertyTypes } from "@/components/home/property-types";
 import { Stats } from "@/components/home/stats";
