@@ -7,6 +7,18 @@ Built for the Marstark 24-hour build challenge. All content and data are fiction
 - **Live:** _coming soon_
 - **Languages:** Dutch (default) and English, with a language switch that keeps you on the same page
 
+## Challenge deliverables
+
+| Asked for                      | Where                                                                                  |
+| ------------------------------ | -------------------------------------------------------------------------------------- |
+| Live link (HTTPS)              | Top of this file (hosted on Vercel, see [Deploy](#deploy))                             |
+| Git repository                 | This repository                                                                        |
+| Logo and favicon               | [`brand/`](brand) and [Logo files](#logo-files)                                        |
+| Color codes and font names     | [Colors](#colors) and [Fonts](#fonts)                                                  |
+| Bilingual NL / EN with switch  | [How the languages work](#how-the-languages-work)                                      |
+| Owners can leave their details | [The lead form](#the-lead-form): validated, then logged (test data only)               |
+| Responsive                     | Every page checked at 320, 375, 768, 1024 and 1280 px wide, with no sideways scrolling |
+
 ## Tech stack
 
 | Area      | Choice                                                                                                                  |
@@ -61,6 +73,23 @@ The form at `/nl/verkopen` (`/en/sell`) is the site's main goal. It has three sh
 - Company details (address, phone, register number…) live once in [`src/lib/site.ts`](src/lib/site.ts). Legal texts use placeholders like `{email}` that are filled from there.
 - **404:** unknown URLs get a real `404` status and a page that's fully rendered on the server ([`src/app/global-not-found.tsx`](src/app/global-not-found.tsx)). It holds both languages; a small inline script shows the one from the URL, and without JavaScript both are shown.
 
+## Search engines and sharing
+
+- **Titles and descriptions:** every page has its own, in its own language ([`src/lib/seo.ts`](src/lib/seo.ts)).
+- **One URL per page:** each page names itself as the canonical URL and links to its translation with `hreflang` (`nl`, `en`, and `x-default` → Dutch). `/nl/verkopen?type=house` points to `/nl/verkopen`, so search engines see one form page.
+- **Sitemap and robots:** [`/sitemap.xml`](src/app/sitemap.ts) lists every page in both languages with its translation; [`/robots.txt`](src/app/robots.ts) points to it. The thank-you page is `noindex` and left out.
+- **Link previews:** sharing a link (WhatsApp, LinkedIn, X, Slack…) shows a branded image in the page's language, built at build time ([`src/app/[lang]/opengraph-image.tsx`](src/app/[lang]/opengraph-image.tsx)).
+- **Structured data:** the home page describes the company (schema.org `Organization` + `WebSite`), the FAQ page lists its questions (`FAQPage`).
+- **Absolute URLs** come from `NEXT_PUBLIC_SITE_URL`, or on Vercel from the production domain automatically. Locally they fall back to `http://localhost:3000`.
+
+## Accessibility
+
+- A "Skip to content" link, visible focus outlines everywhere, and `lang` set on every page (and on the language links).
+- One `h1` per page and no skipped heading levels; landmarks (`header`, `nav`, `main`, `footer`) with labels where there are several.
+- All text meets WCAG AA contrast. Checked on every page with a script that compares each text's color against its real background.
+- The mobile menu closes with Escape and returns focus to its button; FAQ answers use native `<details>`, so they work with the keyboard and without JavaScript.
+- Form: see [The lead form](#the-lead-form).
+
 ## Run locally
 
 Requires Node.js 20.9 or newer.
@@ -80,13 +109,25 @@ Open http://localhost:3000. You'll be redirected to `/nl` or `/en`.
 | `npm run typecheck` | Generate route types and run `tsc` |
 | `npm run format`    | Format everything with Prettier    |
 
+## Deploy
+
+The site is a standard Next.js app and runs on [Vercel](https://vercel.com) with no extra setup:
+
+1. On Vercel, choose **Add New → Project** and import this GitHub repository. The defaults (framework Next.js, `npm run build`) are correct.
+2. Deploy. Vercel serves it over HTTPS and redeploys on every push to `main`.
+3. Optional: with a custom domain, set the environment variable `NEXT_PUBLIC_SITE_URL` (e.g. `https://huurbaken.nl`) so canonical URLs, the sitemap and link previews use it. Without it, the Vercel production domain is used.
+
+Leads appear in the project's **Logs** tab on Vercel as `[lead] new lead {...}`.
+
 ## Project structure
 
 ```
 brand/               logo SVGs, favicon and app icons (source of truth)
 src/
   app/[lang]/        pages and the root layout, one tree for both languages
+  app/[lang]/opengraph-image.tsx  link preview image, one per language
   app/global-not-found.tsx  the 404 page
+  app/sitemap.ts, robots.ts, manifest.ts  /sitemap.xml, /robots.txt, web app manifest
   app/icon.svg …     favicon / app icons served by Next.js
   components/
     home/            home page sections (hero, steps, what we buy, reviews, FAQ, …)
@@ -95,9 +136,9 @@ src/
     ui/              buttons, container, section heading
     page-header.tsx  the top band of every content page
     legal-page.tsx   layout for the privacy policy and imprint
-    faq-list.tsx, final-cta.tsx, property-icon.tsx, logo.tsx   shared pieces
+    faq-list.tsx, final-cta.tsx, json-ld.tsx, property-icon.tsx, logo.tsx   shared pieces
   i18n/              locale config, route map, dictionary loader, nl/en messages
-  lib/               company details, property types, photo URLs
+  lib/               company details, SEO helpers, property types, photo URLs
   lib/leads/         lead schema (Zod) and the server action
   proxy.ts           redirects locale-less URLs to /nl or /en
 ```
@@ -132,7 +173,7 @@ The wordmark is Fraunces SemiBold converted to outlines, so the SVGs render iden
 | ------------------------------------------------- | ---------- | --------- | ---------------------------------------------------- |
 | ![](https://placehold.co/24x24/13293D/13293D.png) | Ink Navy   | `#13293D` | Primary text, logo, dark sections. Trust, stability. |
 | ![](https://placehold.co/24x24/B8492A/B8492A.png) | Brick      | `#B8492A` | Calls to action and accents. Warm, "home".           |
-| ![](https://placehold.co/24x24/9C3B21/9C3B21.png) | Brick Dark | `#9C3B21` | Hover / pressed state of Brick                       |
+| ![](https://placehold.co/24x24/9C3B21/9C3B21.png) | Brick Dark | `#9C3B21` | Hover state of Brick; small labels (AA on Stone too) |
 | ![](https://placehold.co/24x24/E07A55/E07A55.png) | Ember      | `#E07A55` | Decorative accent on navy only (beacon rays)         |
 | ![](https://placehold.co/24x24/F6F1E9/F6F1E9.png) | Sand       | `#F6F1E9` | Page background. Warmer than plain white.            |
 | ![](https://placehold.co/24x24/E8DFD0/E8DFD0.png) | Stone      | `#E8DFD0` | Borders, alternate section background                |

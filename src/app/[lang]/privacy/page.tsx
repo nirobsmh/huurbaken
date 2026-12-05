@@ -2,10 +2,17 @@ import type { Metadata } from "next";
 import { LegalPage } from "@/components/legal-page";
 import { getDictionary, getLocale } from "@/i18n/dictionaries";
 import { fillCompany } from "@/lib/site";
+import { pageMetadata } from "@/lib/seo";
 
 export async function generateMetadata(): Promise<Metadata> {
+  const locale = await getLocale();
   const dict = await getDictionary();
-  return { title: `${dict.pages.privacy} | Huurbaken`, description: dict.privacy.lead };
+  return pageMetadata({
+    locale,
+    key: "privacy",
+    title: dict.pages.privacy,
+    description: dict.privacy.lead,
+  });
 }
 
 export default async function PrivacyPage() {

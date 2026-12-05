@@ -2,16 +2,24 @@ import { Mail, Phone } from "lucide-react";
 import type { Metadata } from "next";
 import { FaqList } from "@/components/faq-list";
 import { FinalCta } from "@/components/final-cta";
+import { JsonLd } from "@/components/json-ld";
 import { PageHeader } from "@/components/page-header";
 import { ButtonLink } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
 import { getDictionary, getLocale } from "@/i18n/dictionaries";
 import { href } from "@/i18n/routes";
 import { company } from "@/lib/site";
+import { faqJsonLd, pageMetadata } from "@/lib/seo";
 
 export async function generateMetadata(): Promise<Metadata> {
+  const locale = await getLocale();
   const dict = await getDictionary();
-  return { title: `${dict.pages.faq} | Huurbaken`, description: dict.faq.lead };
+  return pageMetadata({
+    locale,
+    key: "faq",
+    title: dict.pages.faq,
+    description: dict.faq.lead,
+  });
 }
 
 export default async function FaqPage() {
@@ -21,6 +29,12 @@ export default async function FaqPage() {
 
   return (
     <>
+      <JsonLd
+        data={faqJsonLd(
+          locale,
+          t.categories.flatMap((category) => category.items),
+        )}
+      />
       <PageHeader eyebrow={t.eyebrow} title={t.title} lead={t.lead}>
         <nav aria-label={t.topics}>
           <ul className="flex flex-wrap gap-2.5">

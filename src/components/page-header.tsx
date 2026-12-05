@@ -15,7 +15,7 @@ export function PageHeader({ eyebrow, title, lead, children }: Props) {
     <div className="border-b border-navy/10 bg-stone/45">
       <Container className="py-12 sm:py-16 lg:py-20">
         <div className="max-w-3xl">
-          <p className="text-sm font-semibold tracking-wide text-brick uppercase">{eyebrow}</p>
+          <p className="text-sm font-semibold tracking-wide text-brick-dark uppercase">{eyebrow}</p>
           <h1 className="mt-3 text-4xl leading-tight font-semibold tracking-tight text-balance sm:text-5xl">
             {title}
           </h1>

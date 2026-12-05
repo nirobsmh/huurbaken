@@ -3,10 +3,17 @@ import type { ReactNode } from "react";
 import { LegalPage } from "@/components/legal-page";
 import { getDictionary, getLocale } from "@/i18n/dictionaries";
 import { company, fillCompany } from "@/lib/site";
+import { pageMetadata } from "@/lib/seo";
 
 export async function generateMetadata(): Promise<Metadata> {
+  const locale = await getLocale();
   const dict = await getDictionary();
-  return { title: `${dict.pages.imprint} | Huurbaken`, description: dict.imprint.lead };
+  return pageMetadata({
+    locale,
+    key: "imprint",
+    title: dict.pages.imprint,
+    description: dict.imprint.lead,
+  });
 }
 
 export default async function ImprintPage() {

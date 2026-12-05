@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 
 /** Shared look for text inputs and the textarea. 16px text so iOS does not zoom in on focus. */
 export const inputClasses =
-  "block w-full rounded-xl border border-navy/20 bg-white px-4 py-3 text-base text-navy shadow-xs transition-colors placeholder:text-slate/70 hover:border-navy/35 focus-visible:border-navy aria-invalid:border-brick aria-invalid:bg-brick/[0.03]";
+  "block w-full rounded-xl border border-navy/20 bg-white px-4 py-3 text-base text-navy shadow-xs transition-colors placeholder:text-slate hover:border-navy/35 focus-visible:border-navy aria-invalid:border-brick aria-invalid:bg-brick/[0.03]";
 
 export function FieldError({ id, children }: { id: string; children?: ReactNode }) {
   if (!children) return null;

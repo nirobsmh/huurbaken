@@ -6,6 +6,7 @@ import { SiteHeader } from "@/components/layout/site-header";
 import { getDictionary, getLocale } from "@/i18n/dictionaries";
 import { locales } from "@/i18n/config";
 import { href } from "@/i18n/routes";
+import { SITE_NAME, siteUrl } from "@/lib/seo";
 import "../globals.css";
 
 const fraunces = Fraunces({
@@ -25,12 +26,17 @@ export function generateStaticParams() {
   return locales.map((lang) => ({ lang }));
 }
 
+// Defaults for every page. Each page adds its own title, canonical URL and hreflang links
+// through pageMetadata() in src/lib/seo.ts.
 export async function generateMetadata(): Promise<Metadata> {
   const dict = await getDictionary();
   return {
+    metadataBase: siteUrl,
     title: dict.meta.title,
     description: dict.meta.description,
-    applicationName: "Huurbaken",
+    applicationName: SITE_NAME,
+    // The phone number is a link already; stop iOS from styling other numbers as phone links.
+    formatDetection: { telephone: false },
   };
 }
 

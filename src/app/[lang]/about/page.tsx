@@ -10,10 +10,17 @@ import { getDictionary, getLocale } from "@/i18n/dictionaries";
 import { href } from "@/i18n/routes";
 import { initials } from "@/lib/initials";
 import { photos } from "@/lib/photos";
+import { pageMetadata } from "@/lib/seo";
 
 export async function generateMetadata(): Promise<Metadata> {
+  const locale = await getLocale();
   const dict = await getDictionary();
-  return { title: `${dict.pages.about} | Huurbaken`, description: dict.about.lead };
+  return pageMetadata({
+    locale,
+    key: "about",
+    title: dict.pages.about,
+    description: dict.about.lead,
+  });
 }
 
 // Same order as about.values in the dictionaries.

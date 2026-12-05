@@ -38,7 +38,7 @@ function Message({ locale }: { locale: Locale }) {
       aria-labelledby={`title-${locale}`}
       className={`py-12 sm:py-16 ${locale === "nl" ? "in-data-[locale=en]:hidden" : "border-t border-navy/10 in-data-[locale]:border-t-0 in-data-[locale=nl]:hidden"}`}
     >
-      <p className="text-sm font-semibold tracking-wide text-brick uppercase">{t.eyebrow}</p>
+      <p className="text-sm font-semibold tracking-wide text-brick-dark uppercase">{t.eyebrow}</p>
       <h1
         id={`title-${locale}`}
         className="mt-3 text-4xl leading-tight font-semibold tracking-tight text-balance sm:text-5xl"

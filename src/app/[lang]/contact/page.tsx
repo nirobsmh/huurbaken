@@ -16,10 +16,17 @@ import { Container } from "@/components/ui/container";
 import { getDictionary, getLocale } from "@/i18n/dictionaries";
 import { href } from "@/i18n/routes";
 import { company } from "@/lib/site";
+import { pageMetadata } from "@/lib/seo";
 
 export async function generateMetadata(): Promise<Metadata> {
+  const locale = await getLocale();
   const dict = await getDictionary();
-  return { title: `${dict.pages.contact} | Huurbaken`, description: dict.contact.lead };
+  return pageMetadata({
+    locale,
+    key: "contact",
+    title: dict.pages.contact,
+    description: dict.contact.lead,
+  });
 }
 
 function ContactCard({

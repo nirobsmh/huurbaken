@@ -6,11 +6,14 @@ import { LeadFormFromUrl } from "@/components/lead-form/lead-form-from-url";
 import { Container } from "@/components/ui/container";
 import { getDictionary, getLocale } from "@/i18n/dictionaries";
 import { href } from "@/i18n/routes";
+import { pageMetadata } from "@/lib/seo";
 import { company } from "@/lib/site";
 
 export async function generateMetadata(): Promise<Metadata> {
+  const locale = await getLocale();
   const dict = await getDictionary();
-  return { title: `${dict.form.label} | Huurbaken`, description: dict.sell.lead };
+  // ?type=… links share this canonical URL, so search engines see one form page per language.
+  return pageMetadata({ locale, key: "sell", title: dict.form.label, description: dict.sell.lead });
 }
 
 export default async function SellPage() {
@@ -28,7 +31,9 @@ export default async function SellPage() {
   return (
     <Container className="grid gap-10 pt-8 pb-16 sm:pt-12 lg:grid-cols-[minmax(0,1fr)_20rem] lg:gap-12 lg:pt-14 lg:pb-24 xl:grid-cols-[minmax(0,1fr)_22rem]">
       <div>
-        <p className="text-sm font-semibold tracking-wide text-brick uppercase">{sell.eyebrow}</p>
+        <p className="text-sm font-semibold tracking-wide text-brick-dark uppercase">
+          {sell.eyebrow}
+        </p>
         <h1 className="mt-3 text-3xl leading-tight font-semibold tracking-tight text-balance sm:text-5xl">
           {sell.title}
         </h1>

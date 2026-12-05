@@ -41,7 +41,9 @@ export function LegalPage({
         {tocLabel ? (
           <nav aria-label={tocLabel} className="hidden lg:block">
             <div className="sticky top-28">
-              <p className="text-sm font-semibold tracking-wide text-brick uppercase">{tocLabel}</p>
+              <p className="text-sm font-semibold tracking-wide text-brick-dark uppercase">
+                {tocLabel}
+              </p>
               <ol className="mt-4 space-y-2.5 text-sm">
                 {sections.map((section) => (
                   <li key={section.id}>

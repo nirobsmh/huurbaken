@@ -7,10 +7,17 @@ import { Container } from "@/components/ui/container";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { getDictionary, getLocale } from "@/i18n/dictionaries";
 import { href } from "@/i18n/routes";
+import { pageMetadata } from "@/lib/seo";
 
 export async function generateMetadata(): Promise<Metadata> {
+  const locale = await getLocale();
   const dict = await getDictionary();
-  return { title: `${dict.pages.howItWorks} | Huurbaken`, description: dict.howItWorks.lead };
+  return pageMetadata({
+    locale,
+    key: "howItWorks",
+    title: dict.pages.howItWorks,
+    description: dict.howItWorks.lead,
+  });
 }
 
 export default async function HowItWorksPage() {
