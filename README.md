@@ -4,20 +4,56 @@ Website for **Huurbaken**, a fictional German company that buys rented homes and
 
 Built for the Marstark 24-hour build challenge. All content and data are fictional / test data.
 
-- **Live:** _coming soon_
+- **Live:** [huurbaken-nine.vercel.app](https://huurbaken-nine.vercel.app)
+- **Repository:** [github.com/nirobsmh/huurbaken](https://github.com/nirobsmh/huurbaken)
 - **Languages:** Dutch (default) and English, with a language switch that keeps you on the same page
+
+## For reviewers: try it in two minutes
+
+| Page                      | Dutch                                                                             | English                                                               |
+| ------------------------- | --------------------------------------------------------------------------------- | --------------------------------------------------------------------- |
+| Home                      | [/nl](https://huurbaken-nine.vercel.app/nl)                                       | [/en](https://huurbaken-nine.vercel.app/en)                           |
+| Lead form (the main goal) | [/nl/verkopen](https://huurbaken-nine.vercel.app/nl/verkopen)                     | [/en/sell](https://huurbaken-nine.vercel.app/en/sell)                 |
+| How it works              | [/nl/zo-werkt-het](https://huurbaken-nine.vercel.app/nl/zo-werkt-het)             | [/en/how-it-works](https://huurbaken-nine.vercel.app/en/how-it-works) |
+| Team's leads page         | [/admin](https://huurbaken-nine.vercel.app/admin) (English only, needs a sign-in) |                                                                       |
+
+1. Open the home page and switch **NL ↔ EN** at the top: you stay on the same page, and the URL is translated too.
+2. Pick a property type in the hero. The form opens with that type filled in. Send it with test data (it checks every step, in your language).
+3. Sign in at [/admin](https://huurbaken-nine.vercel.app/admin) with the username `admin` and the password from the submission email. Your lead is at the top; change its status from the dropdown.
+4. Resize the window or open it on a phone: every page works from 320 px wide.
+
+## Brand at a glance
+
+<p>
+  <img src="brand/huurbaken-logo.svg" alt="Huurbaken logo" height="48">
+  &nbsp;&nbsp;
+  <img src="brand/huurbaken-icon.svg" alt="Huurbaken app icon" height="48">
+</p>
+
+- **Logo files:** [`brand/huurbaken-logo.svg`](brand/huurbaken-logo.svg) (primary), [`huurbaken-logo-reversed.svg`](brand/huurbaken-logo-reversed.svg) (on navy), [`huurbaken-mark.svg`](brand/huurbaken-mark.svg) (mark only), [`huurbaken-icon.svg`](brand/huurbaken-icon.svg) (app icon / SVG favicon), [`favicon.ico`](brand/favicon.ico) (16, 32, 48 px), [`apple-touch-icon.png`](brand/apple-touch-icon.png)
+- **Colors:** Ink Navy `#13293D` · Brick `#B8492A` · Brick Dark `#9C3B21` · Ember `#E07A55` · Sand `#F6F1E9` · Stone `#E8DFD0` · Slate `#56677A` · Sage `#45704F`
+- **Fonts:** [Fraunces](https://fonts.google.com/specimen/Fraunces) (headings, wordmark) and [Inter](https://fonts.google.com/specimen/Inter) (body, forms)
+
+The idea behind them, every file and each color's role are in [Brand](#brand) below.
 
 ## Challenge deliverables
 
 | Asked for                      | Where                                                                                                      |
 | ------------------------------ | ---------------------------------------------------------------------------------------------------------- |
-| Live link (HTTPS)              | Top of this file (hosted on Vercel, see [Deploy](#deploy))                                                 |
+| Live link (HTTPS)              | [huurbaken-nine.vercel.app](https://huurbaken-nine.vercel.app), hosted on Vercel ([Deploy](#deploy))       |
 | Git repository                 | This repository                                                                                            |
-| Logo and favicon               | [`brand/`](brand) and [Logo files](#logo-files)                                                            |
-| Color codes and font names     | [Colors](#colors) and [Fonts](#fonts)                                                                      |
+| Logo (SVG) and favicon         | [`brand/`](brand), see [Brand at a glance](#brand-at-a-glance) and [Logo files](#logo-files)               |
+| Color codes and font names     | [Brand at a glance](#brand-at-a-glance), [Colors](#colors) and [Fonts](#fonts)                             |
 | Bilingual NL / EN with switch  | [How the languages work](#how-the-languages-work)                                                          |
 | Owners can leave their details | [The lead form](#the-lead-form): validated, saved in Supabase, shown on [/admin](#admin-page-and-supabase) |
 | Responsive                     | Every page checked at 320, 375, 768, 1024 and 1280 px wide, with no sideways scrolling                     |
+
+**The rules:**
+
+- **Original work.** The logo, copy and design were made for this challenge; no existing website, company name, logo or text is copied.
+- **Open source and free photos only.** Every library is open source (see [Tech stack](#tech-stack)); photos are free [Unsplash](https://unsplash.com/license) images.
+- **Test data only.** Company details, reviews, team, numbers and leads are fictional. The legal pages are marked as demo, and email addresses use the reserved `.example` and `.test` domains.
+- **Built with AI tools, as allowed.** See [How it was built](#how-it-was-built).
 
 ## Tech stack
 
@@ -205,6 +241,22 @@ supabase/
   seed.sql           local sample data and a local admin (never runs on the cloud project)
   config.toml        settings for the local Supabase (`supabase start`)
 ```
+
+## How it was built
+
+Built within the 24-hour window with [Claude Code](https://claude.com/claude-code) as the coding agent: I set the plan and the decisions, the agent wrote and tested the code (type checks, lint, production builds, and checks in a real browser at five screen widths), and I reviewed and committed each step myself.
+
+| Commit              | What it added                                                                                                    |
+| ------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| `scaffold`          | Next.js 16, TypeScript, Tailwind, ESLint, Prettier                                                               |
+| `the brand`         | Logo, mark and favicons, color tokens, fonts                                                                     |
+| `the site frame`    | Dutch/English routing with translated URLs, language switch, header, footer, mobile menu                         |
+| `home page`         | The home page, built around getting to the form                                                                  |
+| `pages`             | The 3-step lead form, and the other pages: how it works, what we buy, about, FAQ, contact, privacy, imprint, 404 |
+| `support and fixes` | SEO (hreflang, sitemap, structured data, link previews) and an accessibility pass                                |
+| `admin`             | Leads saved in Supabase, and the `/admin` page with sign-in and lead status                                      |
+| `username`          | Sign in with a username, and `npm run create-admin`                                                              |
+| `alive`             | The beacon motif across the site, and calm, reduced-motion-aware animation                                       |
 
 ## Brand
 
