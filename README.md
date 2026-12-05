@@ -78,7 +78,7 @@ The form at `/nl/verkopen` (`/en/sell`) is the site's main goal. It has three sh
 
 `/admin` is where the team sees the leads. It's English-only, needs a sign-in, and is hidden from search engines.
 
-- **Sign in** at `/admin/login` with an email and password (Supabase Auth). Nobody can sign up: admin accounts are created by hand.
+- **Sign in** at `/admin/login` with the username `admin` and its password (a Supabase Auth account, see below). Nobody can sign up: admin accounts are only made with `npm run create-admin`.
 - **The list** shows every lead, newest first: name, email and phone (click to mail or call), the property, rent, when they want to sell and their message. Times are Berlin time.
 - **Status:** each lead moves through _New → Contacted → Offer sent → Closed_. Change it from the dropdown; it saves straight away. Filter the list by status with the buttons at the top.
 
@@ -98,18 +98,20 @@ On top of that, [`src/proxy.ts`](src/proxy.ts) sends visitors without a session 
 1. Create a project on [supabase.com](https://supabase.com). Pick the region **Frankfurt (eu-central-1)**, as the privacy policy says.
 2. **SQL Editor:** paste and run [`supabase/migrations/20261205120000_leads.sql`](supabase/migrations/20261205120000_leads.sql). (Or with the Supabase CLI: `supabase link` then `supabase db push`.)
 3. **Authentication → Sign In / Providers:** turn off **Allow new users to sign up**.
-4. **Authentication → Users → Add user:** create your admin with an email and a strong password, and tick _Auto Confirm User_.
-5. **SQL Editor:** make that user an admin:
-   ```sql
-   insert into public.admins (user_id) select id from auth.users where email = 'you@example.com';
+4. **Project Settings → API Keys:** copy the project URL, the **publishable** key and a **secret** key into the environment variables below (on Vercel, and in `.env.local`). Older projects show these as the `anon` and `service_role` keys; those work too.
+5. **Create the admin account** from your computer:
+   ```bash
+   npm run create-admin
    ```
-6. **Project Settings → API Keys:** copy the project URL, the **publishable** key and a **secret** key into the environment variables below (on Vercel, and in `.env.local` to use it locally). Older projects show these as the `anon` and `service_role` keys; those work too.
+   It creates the user `admin` with a random 16-character password, makes it an admin, and prints the password in your terminal (only there). Run it again for a new password; the old one stops working. `npm run create-admin -- maria` makes another admin called `maria`.
 
 | Variable                   | Value                                       |
 | -------------------------- | ------------------------------------------- |
 | `SUPABASE_URL`             | `https://<project-ref>.supabase.co`         |
 | `SUPABASE_PUBLISHABLE_KEY` | Publishable key (`sb_publishable_…`)        |
 | `SUPABASE_SECRET_KEY`      | Secret key (`sb_secret_…`). Keep it secret. |
+
+**How usernames work:** Supabase Auth accounts need an email address, so the username `admin` is stored as `admin@huurbaken.test`. `.test` is a reserved domain, so no mail is ever sent there ([`src/lib/supabase/admin-login.ts`](src/lib/supabase/admin-login.ts)).
 
 All three are server-only: the browser never talks to Supabase directly. See [`.env.example`](.env.example).
 
@@ -121,7 +123,7 @@ With Docker running and the [Supabase CLI](https://supabase.com/docs/guides/loca
 supabase start
 ```
 
-This starts a local Supabase on ports 553xx, applies the migration and loads [`supabase/seed.sql`](supabase/seed.sql): four sample leads and a local admin (the email and password are at the top of that file). Put the URL and keys from `supabase status` into `.env.local`, run `npm run dev`, and open http://localhost:3000/admin. `supabase db reset` starts over with fresh sample data; `supabase stop` shuts it down.
+This starts a local Supabase on ports 553xx, applies the migration and loads [`supabase/seed.sql`](supabase/seed.sql): four sample leads and a local `admin` account (its password is at the top of that file). Put the URL and keys from `supabase status` into `.env.local`, run `npm run dev`, and open http://localhost:3000/admin. `supabase db reset` starts over with fresh sample data; `supabase stop` shuts it down.
 
 ## Search engines and sharing
 
@@ -196,6 +198,8 @@ src/
   lib/leads/         lead schema (Zod), the server action, lead statuses
   lib/supabase/      Supabase clients (session and secret), env, types, the /admin proxy check
   proxy.ts           redirects locale-less URLs to /nl or /en; guards /admin
+scripts/
+  create-admin.mjs   `npm run create-admin`: creates the admin account, prints its password
 supabase/
   migrations/        the database: leads, admins, row level security
   seed.sql           local sample data and a local admin (never runs on the cloud project)

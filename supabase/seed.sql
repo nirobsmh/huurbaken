@@ -1,8 +1,8 @@
 -- Local development data, loaded by `supabase start` (first run) and `supabase db reset`.
 -- Never runs against your cloud project.
 --
--- Local admin for /admin:
---   email:    admin@huurbaken.test
+-- Local admin for /admin (the username "admin" is stored as admin@huurbaken.test):
+--   username: admin
 --   password: local-6v4uAAlBBOx9
 
 -- The admin user, created the way Supabase Auth stores email + password users.

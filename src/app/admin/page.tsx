@@ -7,6 +7,7 @@ import { Suspense, type ReactNode } from "react";
 import { Container } from "@/components/ui/container";
 import en from "@/i18n/messages/en.json";
 import { isLeadStatus, leadStatuses, statusLabels } from "@/lib/leads/status";
+import { adminUsername } from "@/lib/supabase/admin-login";
 import { ADMIN_LOGIN_PATH, ADMIN_PATH } from "@/lib/supabase/proxy";
 import { createSessionClient } from "@/lib/supabase/server";
 import type { LeadRow, LeadStatus } from "@/lib/supabase/types";
@@ -64,7 +65,7 @@ async function Leads({ searchParams }: { searchParams: PageProps<"/admin">["sear
   // Checked here as well as in the proxy: never show data on the proxy's word alone.
   const { data: auth } = await supabase.auth.getClaims();
   if (!auth?.claims) redirect(ADMIN_LOGIN_PATH);
-  const email = typeof auth.claims.email === "string" ? auth.claims.email : "";
+  const username = typeof auth.claims.email === "string" ? adminUsername(auth.claims.email) : "";
 
   const { data: isAdmin } = await supabase.rpc("is_admin");
   const { data: leads, error } = isAdmin
@@ -82,7 +83,7 @@ async function Leads({ searchParams }: { searchParams: PageProps<"/admin">["sear
     <>
       <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-y border-navy/10 py-3 text-sm">
         <p className="text-slate">
-          Signed in as <span className="font-semibold text-navy">{email}</span>
+          Signed in as <span className="font-semibold text-navy">{username}</span>
         </p>
         <form action={signOut}>
           <button
@@ -97,8 +98,8 @@ async function Leads({ searchParams }: { searchParams: PageProps<"/admin">["sear
 
       {!isAdmin ? (
         <Notice title="No admin access">
-          This account isn&apos;t listed in the <code>admins</code> table in Supabase. The README
-          shows how to add it.
+          This account isn&apos;t an admin. Run <code>npm run create-admin</code> to set up the
+          admin account.
         </Notice>
       ) : error || !leads ? (
         <Notice title="Couldn't load the leads">{error?.message}</Notice>

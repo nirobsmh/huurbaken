@@ -21,16 +21,18 @@ export function LoginForm() {
         </p>
       )}
       <div>
-        <label htmlFor="email" className="mb-2 block font-semibold">
-          Email address
+        <label htmlFor="username" className="mb-2 block font-semibold">
+          Username
         </label>
         <input
-          id="email"
-          name="email"
-          type="email"
+          id="username"
+          name="username"
+          type="text"
           autoComplete="username"
+          autoCapitalize="none"
+          spellCheck={false}
           required
-          defaultValue={state.email}
+          defaultValue={state.username}
           className={inputClasses}
         />
       </div>
