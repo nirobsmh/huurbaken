@@ -1,7 +1,9 @@
 import type { NextConfig } from "next";
+import { localizedRouting } from "./src/i18n/routes";
+
+const { rewrites, redirects } = localizedRouting();
 
 const nextConfig: NextConfig = {
-  /* config options here */
   cacheComponents: true,
   partialPrefetching: true,
   turbopack: {
@@ -11,6 +13,13 @@ const nextConfig: NextConfig = {
         as: "*.css",
       },
     },
+  },
+  async redirects() {
+    return redirects;
+  },
+  async rewrites() {
+    // beforeFiles so Dutch slugs resolve before any dynamic [lang] catch-all route.
+    return { beforeFiles: rewrites, afterFiles: [], fallback: [] };
   },
 };
 

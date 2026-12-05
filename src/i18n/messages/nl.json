@@ -8,6 +8,35 @@
     "languageSwitch": "Taal wijzigen",
     "homeLink": "Huurbaken home"
   },
+  "pages": {
+    "home": "Home",
+    "sell": "Uw vastgoed verkopen",
+    "howItWorks": "Zo werkt het",
+    "whatWeBuy": "Wat wij kopen",
+    "about": "Over ons",
+    "faq": "Veelgestelde vragen",
+    "contact": "Contact",
+    "privacy": "Privacyverklaring",
+    "imprint": "Impressum"
+  },
+  "nav": {
+    "label": "Hoofdmenu",
+    "cta": "Gratis bod aanvragen",
+    "ctaNote": "Gratis en vrijblijvend. Reactie binnen 1 werkdag.",
+    "menuOpen": "Menu openen",
+    "menuClose": "Menu sluiten",
+    "callUs": "Bel ons"
+  },
+  "footer": {
+    "tagline": "Wij kopen verhuurde woningen en appartementencomplexen rechtstreeks van eigenaren. Uw huurders blijven, u krijgt een eerlijke prijs en een vaste overdrachtsdatum.",
+    "company": "Bedrijf",
+    "help": "Verkopen",
+    "legal": "Juridisch",
+    "contact": "Contact",
+    "hours": "Ma–vr, 9.00–18.00 uur",
+    "rights": "Alle rechten voorbehouden.",
+    "demo": "Fictief bedrijf. Demowebsite met uitsluitend testgegevens."
+  },
   "home": {
     "eyebrow": "Directe koper van verhuurd vastgoed",
     "title": "Verkoop uw verhuurde vastgoed, met huurders en al.",

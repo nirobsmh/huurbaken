@@ -8,6 +8,35 @@
     "languageSwitch": "Change language",
     "homeLink": "Huurbaken home"
   },
+  "pages": {
+    "home": "Home",
+    "sell": "Sell your property",
+    "howItWorks": "How it works",
+    "whatWeBuy": "What we buy",
+    "about": "About us",
+    "faq": "FAQ",
+    "contact": "Contact",
+    "privacy": "Privacy policy",
+    "imprint": "Imprint"
+  },
+  "nav": {
+    "label": "Main navigation",
+    "cta": "Get a free offer",
+    "ctaNote": "Free and without obligation. Reply within 1 working day.",
+    "menuOpen": "Open menu",
+    "menuClose": "Close menu",
+    "callUs": "Call us"
+  },
+  "footer": {
+    "tagline": "We buy rented homes and apartment buildings directly from their owners. Your tenants stay, you get a fair price and a fixed closing date.",
+    "company": "Company",
+    "help": "Selling",
+    "legal": "Legal",
+    "contact": "Contact",
+    "hours": "Mon–Fri, 9:00–18:00",
+    "rights": "All rights reserved.",
+    "demo": "Fictional company. Demo website with test data only."
+  },
   "home": {
     "eyebrow": "Direct buyer of rented property",
     "title": "Sell your rented property, tenants and all.",

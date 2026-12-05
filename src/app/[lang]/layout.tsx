@@ -1,10 +1,11 @@
 import type { Metadata, Viewport } from "next";
 import { Fraunces, Inter } from "next/font/google";
-import Link from "next/link";
-import { LanguageSwitcher } from "@/components/language-switcher";
-import { Logo } from "@/components/logo";
+import { MobileCtaBar } from "@/components/layout/mobile-cta-bar";
+import { SiteFooter } from "@/components/layout/site-footer";
+import { SiteHeader } from "@/components/layout/site-header";
 import { getDictionary, getLocale } from "@/i18n/dictionaries";
 import { locales } from "@/i18n/config";
+import { href } from "@/i18n/routes";
 import "../globals.css";
 
 const fraunces = Fraunces({
@@ -46,23 +47,19 @@ export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
       <body className="flex min-h-full flex-col">
         <a
           href="#main"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded focus:bg-navy focus:px-4 focus:py-2 focus:text-sand"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:rounded focus:bg-navy focus:px-4 focus:py-2 focus:text-sand"
         >
           {dict.common.skipToContent}
         </a>
 
-        <header className="border-b border-navy/10">
-          <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:h-20 sm:px-6">
-            <Link href={`/${locale}`} aria-label={dict.common.homeLink} className="rounded-sm">
-              <Logo title="" className="h-8 w-auto sm:h-10" />
-            </Link>
-            <LanguageSwitcher current={locale} label={dict.common.languageSwitch} />
-          </div>
-        </header>
+        <SiteHeader locale={locale} dict={dict} />
 
         <main id="main" className="flex-1">
           {children}
         </main>
+
+        <SiteFooter locale={locale} dict={dict} />
+        <MobileCtaBar href={href(locale, "sell")} label={dict.nav.cta} note={dict.nav.ctaNote} />
       </body>
     </html>
   );

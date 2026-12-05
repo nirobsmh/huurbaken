@@ -21,7 +21,8 @@ Built for the Marstark 24-hour build challenge. All content and data are fiction
 - Every page lives under `/nl/...` or `/en/...` and is pre-rendered for both locales.
 - Visiting a URL without a locale (e.g. `/`) redirects to the visitor's saved choice, then their browser language, then Dutch ([`src/proxy.ts`](src/proxy.ts)).
 - Texts live in [`src/i18n/messages/nl.json`](src/i18n/messages/nl.json) and [`en.json`](src/i18n/messages/en.json). The Dutch file is type-checked against the English one, so a missing translation fails the build.
-- The switch ([`src/components/language-switcher.tsx`](src/components/language-switcher.tsx)) swaps the locale prefix of the current path and remembers the choice in a cookie.
+- URLs are translated too: `/nl/verkopen` ↔ `/en/sell`, `/nl/over-ons` ↔ `/en/about`. The map lives in [`src/i18n/routes.ts`](src/i18n/routes.ts); page folders use the English slug and `next.config.ts` rewrites the Dutch slugs onto them. A wrong-language slug (`/nl/sell`) redirects to the right one, so every page has exactly one URL per language.
+- The switch ([`src/components/language-switcher.tsx`](src/components/language-switcher.tsx)) takes you to the same page in the other language (using that route map) and remembers the choice in a cookie.
 
 ## Run locally
 
