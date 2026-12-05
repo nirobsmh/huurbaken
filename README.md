@@ -253,3 +253,15 @@ Contrast (WCAG): Navy on Sand 13.2:1, white on Brick 5.2:1, Slate on Sand 5.2:1,
 | [Inter](https://fonts.google.com/specimen/Inter)       | Body text, UI, forms     | Very legible at small sizes and on phones, so forms are easy to read              |
 
 Both are open-source (SIL OFL) Google Fonts, self-hosted at build time with `next/font`.
+
+### Motifs and motion
+
+The beacon from the logo carries through the site, so the brand is more than a logo in the corner:
+
+- **The lit doorway.** The mark's door glows from Brick to Ember and its three rays light up one after another: in the hero label, on every page header, in the call-to-action block and on the footer street. The header logo's rays light up once on hover.
+- **The rays on their own** shine from the corner of the hero photo and into the navy "why owners choose us" section, with a soft Ember glow.
+- **A street of rented houses** runs along the top of the footer; one of them is the Huurbaken house, with its door lit.
+- **The promise in Brick.** The second half of the hero headline ("Your tenants stay.") is in Brick Dark with a hand-drawn Ember underline.
+- **A city ticker** slides the cities Huurbaken buys in across the home page.
+
+Motion is calm and short: content rises into view as it scrolls in, the hero rises in on load, the numbers count up once, the steps line draws itself, and cards lift on hover. All of it is CSS except the counters ([`count-up.tsx`](src/components/count-up.tsx)), and all of it switches off for visitors who ask for reduced motion. Browsers without scroll-driven animations show everything straight away.

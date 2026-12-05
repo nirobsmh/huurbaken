@@ -33,9 +33,9 @@ export function SiteHeader({ locale, dict }: { locale: Locale; dict: Dictionary 
         <Link
           href={href(locale, "home")}
           aria-label={dict.common.homeLink}
-          className="mr-auto shrink-0 rounded-sm"
+          className="group mr-auto shrink-0 rounded-sm"
         >
-          <Logo title="" className="h-6 w-auto min-[400px]:h-7 sm:h-8 xl:h-9" />
+          <Logo title="" animate="hover" className="h-6 w-auto min-[400px]:h-7 sm:h-8 xl:h-9" />
         </Link>
 
         <nav aria-label={dict.nav.label} className="hidden lg:block">

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Logo } from "@/components/logo";
+import { Logo, LogoMark } from "@/components/logo";
 import { ButtonLink } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
 import type { Locale } from "@/i18n/config";
@@ -17,6 +17,14 @@ export function SiteFooter({ locale, dict }: { locale: Locale; dict: Dictionary 
 
   return (
     <footer className="bg-navy text-sand">
+      <div aria-hidden="true" className="relative bg-sand">
+        <div className="rooftops h-16" />
+        <LogoMark
+          title=""
+          animate="always"
+          className="absolute bottom-0 left-[58%] size-24 translate-y-3 sm:left-[64%] sm:size-28 sm:translate-y-3.5"
+        />
+      </div>
       <Container className="py-14 lg:py-20">
         <div className="grid gap-12 lg:grid-cols-[1.3fr_2fr]">
           <div className="max-w-sm">

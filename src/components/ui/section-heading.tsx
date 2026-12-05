@@ -21,7 +21,9 @@ export function SectionHeading({
 }: Props) {
   const dark = tone === "dark";
   return (
-    <div className={`max-w-2xl ${align === "center" ? "mx-auto text-center" : ""} ${className}`}>
+    <div
+      className={`reveal max-w-2xl ${align === "center" ? "mx-auto text-center" : ""} ${className}`}
+    >
       {eyebrow ? (
         <p
           className={`mb-3 text-sm font-semibold tracking-wide uppercase ${dark ? "text-ember" : "text-brick-dark"}`}

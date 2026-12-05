@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Benefits } from "@/components/home/benefits";
+import { CityTicker } from "@/components/home/city-ticker";
 import { FaqPreview } from "@/components/home/faq-preview";
 import { FinalCta } from "@/components/final-cta";
 import { JsonLd } from "@/components/json-ld";
@@ -34,6 +35,7 @@ export default async function HomePage() {
       <Hero dict={dict} sellHref={sellHref} />
       <Stats dict={dict} />
       <Steps dict={dict} moreHref={href(locale, "howItWorks")} />
+      <CityTicker dict={dict} />
       <PropertyTypes dict={dict} sellHref={sellHref} moreHref={href(locale, "whatWeBuy")} />
       <Benefits dict={dict} />
       <Testimonials dict={dict} />

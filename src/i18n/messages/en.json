@@ -101,6 +101,9 @@
       ],
       "cta": "More about how it works"
     },
+    "cities": {
+      "label": "We buy in"
+    },
     "types": {
       "eyebrow": "What we buy",
       "title": "Every kind of rented property",

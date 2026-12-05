@@ -45,3 +45,148 @@
     @apply bg-brick text-white;
   }
 }
+
+/*
+ * A street of rented houses, as a silhouette along the top of the footer. The one lit doorway
+ * (the logo mark, placed on top in the footer) is Huurbaken's.
+ */
+.rooftops {
+  background-color: var(--color-navy);
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 64'%3E%3Cpath fill-rule='evenodd' d='M0 64V34L35 12L70 34V64Z M14 42h10v10h-10Z M46 42h10v10h-10Z M74 64V24H128V64Z M82 32h8v8h-8Z M97 32h8v8h-8Z M112 32h8v8h-8Z M82 46h8v8h-8Z M112 46h8v8h-8Z M114 24V15h7v9Z M132 64V40L156 20L180 40V64Z M151 45h10v10h-10Z M184 64V30L210 8L236 30V64Z M194 38h8v8h-8Z M218 38h8v8h-8Z'/%3E%3C/svg%3E")
+    repeat-x left bottom / 240px 64px;
+}
+
+/*
+ * Motion. The brand idea is a beacon: a lit doorway with light rays. Rays pulse, the door glows,
+ * and content rises into view as it scrolls in. Everything here is off for visitors who ask their
+ * system for reduced motion, and the scroll effects only run in browsers with scroll timelines;
+ * elsewhere the page simply shows everything at once.
+ */
+@keyframes hb-rise {
+  from {
+    opacity: 0;
+    transform: translateY(1.25rem);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes hb-ray {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+  45% {
+    opacity: 1;
+  }
+}
+
+@keyframes hb-door {
+  0%,
+  100% {
+    fill: var(--color-brick);
+  }
+  45% {
+    fill: var(--color-ember);
+  }
+}
+
+@keyframes hb-glow {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: scale(0.92);
+  }
+  45% {
+    opacity: 1;
+    transform: scale(1.05);
+  }
+}
+
+@keyframes hb-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-0.5rem);
+  }
+}
+
+@keyframes hb-marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes hb-draw {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* The beacon: three rays light up one after another, the door glows with them. */
+  .beacon-rays > *,
+  .group:hover .beacon-rays-hover > * {
+    animation: hb-ray 2.6s ease-in-out infinite;
+  }
+  .group:hover .beacon-rays-hover > * {
+    animation-iteration-count: 1;
+    animation-duration: 1.2s;
+  }
+  .beacon-rays > :nth-child(2),
+  .group:hover .beacon-rays-hover > :nth-child(2) {
+    animation-delay: 0.25s;
+  }
+  .beacon-rays > :nth-child(3),
+  .group:hover .beacon-rays-hover > :nth-child(3) {
+    animation-delay: 0.5s;
+  }
+  .beacon-door {
+    animation: hb-door 2.6s ease-in-out infinite;
+  }
+  .beacon-glow {
+    animation: hb-glow 2.6s ease-in-out infinite;
+  }
+
+  /* First paint: hero and page headers rise in, staggered with --rise (0, 1, 2…). */
+  .rise {
+    animation: hb-rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    animation-delay: calc(var(--rise, 0) * 90ms);
+  }
+
+  .float {
+    animation: hb-float 6s ease-in-out infinite;
+  }
+
+  .marquee-track {
+    animation: hb-marquee 50s linear infinite;
+  }
+  .marquee:hover .marquee-track,
+  .marquee:focus-within .marquee-track {
+    animation-play-state: paused;
+  }
+
+  @supports (animation-timeline: view()) {
+    /* Rises in while scrolling into view. --i staggers items in a row. */
+    .reveal {
+      animation: hb-rise linear both;
+      animation-timeline: view();
+      animation-range: entry calc(var(--i, 0) * 6%) entry calc(55% + var(--i, 0) * 6%);
+    }
+
+    /* A line that draws itself from left to right while it scrolls in. */
+    .draw {
+      transform-origin: left;
+      animation: hb-draw linear both;
+      animation-timeline: view();
+      animation-range: entry 40% cover 50%;
+    }
+  }
+}
