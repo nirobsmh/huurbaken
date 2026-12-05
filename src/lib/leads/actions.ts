@@ -4,6 +4,7 @@ import { redirect } from "next/navigation";
 import { defaultLocale, hasLocale } from "@/i18n/config";
 import { href } from "@/i18n/routes";
 import { type FieldErrors, validateLead } from "@/lib/leads/schema";
+import { createSecretClient } from "@/lib/supabase/server";
 
 export type LeadState = { status: "idle" } | { status: "error"; errors: FieldErrors };
 
@@ -11,8 +12,9 @@ export type LeadState = { status: "idle" } | { status: "error"; errors: FieldErr
 const MIN_FILL_TIME_MS = 3000;
 
 /**
- * Receives the lead form. This demo validates and logs the lead (visible in the server or Vercel
- * logs); a real site would store it or send it to the CRM here.
+ * Receives the lead form: validates it and saves it to the `leads` table in Supabase, where the
+ * team sees it on /admin. Without Supabase configured (or if saving fails), the lead is written
+ * to the server log instead, so it's never lost.
  *
  * `locale` is bound on the client: next/root-params is not available inside server actions.
  */
@@ -35,15 +37,33 @@ export async function submitLead(
   const { data, errors } = validateLead(Object.fromEntries(formData));
   if (!data) return { status: "error", errors };
 
-  console.info(
-    "[lead] new lead",
-    JSON.stringify({
-      id: crypto.randomUUID(),
-      receivedAt: new Date().toISOString(),
-      locale: lang,
-      ...data,
-    }),
-  );
+  // `consent` is always true at this point; the database records when it was given (consent_at).
+  const row = {
+    locale: lang,
+    type: data.type,
+    units: data.units ?? null,
+    location: data.location,
+    occupancy: data.occupancy,
+    timeline: data.timeline,
+    rent: data.rent ?? null,
+    message: data.message || null,
+    name: data.name,
+    email: data.email,
+    phone: data.phone,
+  };
+
+  const supabase = createSecretClient();
+  if (!supabase) {
+    console.info("[lead] new lead (Supabase not configured)", JSON.stringify(row));
+  } else {
+    const { error } = await supabase.from("leads").insert(row);
+    if (error) {
+      // The owner still sees the thank-you page; the lead is kept in the log for follow-up.
+      console.error("[lead] could not save to Supabase:", error.message, JSON.stringify(row));
+    } else {
+      console.info("[lead] saved to Supabase");
+    }
+  }
 
   redirect(thanks);
 }

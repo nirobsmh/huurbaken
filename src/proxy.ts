@@ -1,5 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { defaultLocale, hasLocale, LOCALE_COOKIE, locales, type Locale } from "@/i18n/config";
+import { ADMIN_PATH, adminProxy } from "@/lib/supabase/proxy";
 
 /**
  * Pick a locale for a visitor who arrived without one in the URL:
@@ -29,6 +30,11 @@ function detectLocale(request: NextRequest): Locale {
 
 export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
+
+  // The admin pages are English-only and live outside /nl and /en.
+  if (pathname === ADMIN_PATH || pathname.startsWith(`${ADMIN_PATH}/`)) {
+    return adminProxy(request);
+  }
   const hasPrefix = locales.some(
     (locale) => pathname === `/${locale}` || pathname.startsWith(`/${locale}/`),
   );

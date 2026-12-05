@@ -642,7 +642,7 @@
         "id": "demo",
         "title": "Dit is een demowebsite",
         "body": [
-          "Huurbaken is een fictief bedrijf. Op deze website worden de gegevens die u in het formulier invult alleen gecontroleerd en in het serverlogboek geschreven. Ze worden niet in een database opgeslagen, niet gemaild en niet doorgegeven. Hieronder staat hoe een echt Huurbaken met uw gegevens zou omgaan."
+          "Huurbaken is een fictief bedrijf. Op deze website worden de gegevens die u in het formulier invult opgeslagen in onze database (zie ‘Waar uw gegevens worden opgeslagen’), zodat het team ze kan bekijken. Ze worden niet gemaild en niet doorgegeven. Vul alleen testgegevens in. Hieronder staat hoe een echt Huurbaken met uw gegevens zou omgaan."
         ]
       },
       {
@@ -668,6 +668,13 @@
         "title": "Hosting en serverlogboeken",
         "body": [
           "Deze website wordt gehost door Vercel Inc. in de Verenigde Staten. Bij elk bezoek legt de server automatisch technische gegevens vast, zoals uw IP-adres, de datum en tijd, de opgevraagde pagina en uw browser. Dat is nodig om de website veilig aan te bieden (artikel 6, lid 1, onder f AVG). Vercel verwerkt deze gegevens in onze opdracht, op basis van een verwerkersovereenkomst. Doorgifte naar de Verenigde Staten gebeurt op basis van het EU-VS-kader voor gegevensbescherming (Data Privacy Framework)."
+        ]
+      },
+      {
+        "id": "storage",
+        "title": "Waar uw gegevens worden opgeslagen",
+        "body": [
+          "De gegevens uit het formulier worden opgeslagen in een database van Supabase Inc., op servers in de Europese Unie (Frankfurt, Duitsland). Alleen medewerkers van ons team kunnen ze inzien, nadat ze zijn ingelogd. Supabase verwerkt deze gegevens in onze opdracht, op basis van een verwerkersovereenkomst (artikel 28 AVG)."
         ]
       },
       {

@@ -642,7 +642,7 @@
         "id": "demo",
         "title": "This is a demo website",
         "body": [
-          "Huurbaken is a fictional company. On this website, the details you enter in the offer form are only checked and written to the server log. They are not stored in a database, not emailed and not passed on. The sections below describe how a real Huurbaken would handle your data."
+          "Huurbaken is a fictional company. On this website, the details you enter in the offer form are saved in our database (see “Where your details are stored”) so the team can see them. They are not emailed and not passed on. Please only enter test data. The sections below describe how a real Huurbaken would handle your data."
         ]
       },
       {
@@ -668,6 +668,13 @@
         "title": "Hosting and server logs",
         "body": [
           "This website is hosted by Vercel Inc. in the United States. On every visit, the server automatically records technical data such as your IP address, the date and time, the page requested and your browser. We need this to run the website securely (Art. 6(1)(f) GDPR). Vercel processes this data on our behalf under a data processing agreement. Transfers to the United States are based on the EU-U.S. Data Privacy Framework."
+        ]
+      },
+      {
+        "id": "storage",
+        "title": "Where your details are stored",
+        "body": [
+          "The details from the offer form are stored in a database run by Supabase Inc., on servers in the European Union (Frankfurt, Germany). Only members of our team can see them, after signing in. Supabase processes this data on our behalf under a data processing agreement (Art. 28 GDPR)."
         ]
       },
       {

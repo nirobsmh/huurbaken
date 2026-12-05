@@ -9,15 +9,15 @@ Built for the Marstark 24-hour build challenge. All content and data are fiction
 
 ## Challenge deliverables
 
-| Asked for                      | Where                                                                                  |
-| ------------------------------ | -------------------------------------------------------------------------------------- |
-| Live link (HTTPS)              | Top of this file (hosted on Vercel, see [Deploy](#deploy))                             |
-| Git repository                 | This repository                                                                        |
-| Logo and favicon               | [`brand/`](brand) and [Logo files](#logo-files)                                        |
-| Color codes and font names     | [Colors](#colors) and [Fonts](#fonts)                                                  |
-| Bilingual NL / EN with switch  | [How the languages work](#how-the-languages-work)                                      |
-| Owners can leave their details | [The lead form](#the-lead-form): validated, then logged (test data only)               |
-| Responsive                     | Every page checked at 320, 375, 768, 1024 and 1280 px wide, with no sideways scrolling |
+| Asked for                      | Where                                                                                                      |
+| ------------------------------ | ---------------------------------------------------------------------------------------------------------- |
+| Live link (HTTPS)              | Top of this file (hosted on Vercel, see [Deploy](#deploy))                                                 |
+| Git repository                 | This repository                                                                                            |
+| Logo and favicon               | [`brand/`](brand) and [Logo files](#logo-files)                                                            |
+| Color codes and font names     | [Colors](#colors) and [Fonts](#fonts)                                                                      |
+| Bilingual NL / EN with switch  | [How the languages work](#how-the-languages-work)                                                          |
+| Owners can leave their details | [The lead form](#the-lead-form): validated, saved in Supabase, shown on [/admin](#admin-page-and-supabase) |
+| Responsive                     | Every page checked at 320, 375, 768, 1024 and 1280 px wide, with no sideways scrolling                     |
 
 ## Tech stack
 
@@ -25,6 +25,7 @@ Built for the Marstark 24-hour build challenge. All content and data are fiction
 | --------- | ----------------------------------------------------------------------------------------------------------------------- |
 | Framework | [Next.js 16](https://nextjs.org) (App Router, Cache Components), React 19, TypeScript                                   |
 | Forms     | React 19 server actions + [Zod 4](https://zod.dev) validation (shared by browser and server)                            |
+| Database  | [Supabase](https://supabase.com) (Postgres + Auth) with row level security, for leads and the admin sign-in             |
 | Styling   | Tailwind CSS 4, [Lucide](https://lucide.dev) icons                                                                      |
 | Images    | Free [Unsplash](https://unsplash.com/license) photos, resized and served as AVIF/WebP by `next/image`                   |
 | i18n      | Built-in Next.js routing: `app/[lang]` root segment, `next/root-params`, JSON dictionaries, locale-detecting `proxy.ts` |
@@ -53,7 +54,7 @@ Reviews, numbers and names are fictional test data.
 The form at `/nl/verkopen` (`/en/sell`) is the site's main goal. It has three short steps: the property, the owner's plans, and contact details.
 
 - **Validation:** one Zod schema ([`src/lib/leads/schema.ts`](src/lib/leads/schema.ts)) runs in the browser before each step and again in the server action. Errors are shown next to the field, in the visitor's language, and focus moves to the first problem.
-- **Submission:** a Next.js server action ([`src/lib/leads/actions.ts`](src/lib/leads/actions.ts)) validates the lead and **logs it** (`[lead] new lead {...}` in the server or Vercel function logs), then redirects to the thank-you page. Nothing is emailed or stored: this is a demo with test data. A real site would save the lead or send it to a CRM at that point.
+- **Submission:** a Next.js server action ([`src/lib/leads/actions.ts`](src/lib/leads/actions.ts)) validates the lead, **saves it in Supabase**, then redirects to the thank-you page. The team sees it on [`/admin`](#admin-page-and-supabase). If Supabase isn't configured or can't be reached, the lead is written to the server log instead (`[lead] …` in the terminal or Vercel's Logs tab), so it's never lost and the owner still gets the thank-you page.
 - **Spam:** a hidden honeypot field plus a minimum fill-in time. Bots see the normal thank-you page, but their submission is dropped.
 - **Without JavaScript:** all steps show as one long form and the server action still validates and accepts it.
 - **Accessibility:** real labels, `aria-invalid` / `aria-describedby` on errors, grouped radio buttons, and focus moves to each new step's heading.
@@ -72,6 +73,55 @@ The form at `/nl/verkopen` (`/en/sell`) is the site's main goal. It has three sh
 - Every page ends in a way to the lead form.
 - Company details (address, phone, register number…) live once in [`src/lib/site.ts`](src/lib/site.ts). Legal texts use placeholders like `{email}` that are filled from there.
 - **404:** unknown URLs get a real `404` status and a page that's fully rendered on the server ([`src/app/global-not-found.tsx`](src/app/global-not-found.tsx)). It holds both languages; a small inline script shows the one from the URL, and without JavaScript both are shown.
+
+## Admin page and Supabase
+
+`/admin` is where the team sees the leads. It's English-only, needs a sign-in, and is hidden from search engines.
+
+- **Sign in** at `/admin/login` with an email and password (Supabase Auth). Nobody can sign up: admin accounts are created by hand.
+- **The list** shows every lead, newest first: name, email and phone (click to mail or call), the property, rent, when they want to sell and their message. Times are Berlin time.
+- **Status:** each lead moves through _New → Contacted → Offer sent → Closed_. Change it from the dropdown; it saves straight away. Filter the list by status with the buttons at the top.
+
+**How it's protected.** The database itself decides who sees what, so a bug in a page can't leak leads ([`supabase/migrations`](supabase/migrations)):
+
+| Who                                 | Can                                                              |
+| ----------------------------------- | ---------------------------------------------------------------- |
+| The website's server (secret key)   | Add leads. The key never leaves the server.                      |
+| Anyone with the public key          | Nothing: can't read or add leads.                                |
+| A signed-in user listed in `admins` | Read leads and change their **status**. Not the owner's details. |
+| Any other signed-in user            | Nothing.                                                         |
+
+On top of that, [`src/proxy.ts`](src/proxy.ts) sends visitors without a session to the sign-in page, and the admin page checks the session and admin role again before loading anything.
+
+### Set up Supabase (once)
+
+1. Create a project on [supabase.com](https://supabase.com). Pick the region **Frankfurt (eu-central-1)**, as the privacy policy says.
+2. **SQL Editor:** paste and run [`supabase/migrations/20261205120000_leads.sql`](supabase/migrations/20261205120000_leads.sql). (Or with the Supabase CLI: `supabase link` then `supabase db push`.)
+3. **Authentication → Sign In / Providers:** turn off **Allow new users to sign up**.
+4. **Authentication → Users → Add user:** create your admin with an email and a strong password, and tick _Auto Confirm User_.
+5. **SQL Editor:** make that user an admin:
+   ```sql
+   insert into public.admins (user_id) select id from auth.users where email = 'you@example.com';
+   ```
+6. **Project Settings → API Keys:** copy the project URL, the **publishable** key and a **secret** key into the environment variables below (on Vercel, and in `.env.local` to use it locally). Older projects show these as the `anon` and `service_role` keys; those work too.
+
+| Variable                   | Value                                       |
+| -------------------------- | ------------------------------------------- |
+| `SUPABASE_URL`             | `https://<project-ref>.supabase.co`         |
+| `SUPABASE_PUBLISHABLE_KEY` | Publishable key (`sb_publishable_…`)        |
+| `SUPABASE_SECRET_KEY`      | Secret key (`sb_secret_…`). Keep it secret. |
+
+All three are server-only: the browser never talks to Supabase directly. See [`.env.example`](.env.example).
+
+### Supabase on your own computer (optional)
+
+With Docker running and the [Supabase CLI](https://supabase.com/docs/guides/local-development) installed:
+
+```bash
+supabase start
+```
+
+This starts a local Supabase on ports 553xx, applies the migration and loads [`supabase/seed.sql`](supabase/seed.sql): four sample leads and a local admin (the email and password are at the top of that file). Put the URL and keys from `supabase status` into `.env.local`, run `npm run dev`, and open http://localhost:3000/admin. `supabase db reset` starts over with fresh sample data; `supabase stop` shuts it down.
 
 ## Search engines and sharing
 
@@ -101,6 +151,8 @@ npm run dev
 
 Open http://localhost:3000. You'll be redirected to `/nl` or `/en`.
 
+Without a `.env.local`, everything works except `/admin`, and sent leads are printed in the terminal. To save leads and use `/admin` locally, see [Admin page and Supabase](#admin-page-and-supabase).
+
 | Script              | What it does                       |
 | ------------------- | ---------------------------------- |
 | `npm run dev`       | Start the dev server               |
@@ -115,9 +167,10 @@ The site is a standard Next.js app and runs on [Vercel](https://vercel.com) with
 
 1. On Vercel, choose **Add New → Project** and import this GitHub repository. The defaults (framework Next.js, `npm run build`) are correct.
 2. Deploy. Vercel serves it over HTTPS and redeploys on every push to `main`.
-3. Optional: with a custom domain, set the environment variable `NEXT_PUBLIC_SITE_URL` (e.g. `https://huurbaken.nl`) so canonical URLs, the sitemap and link previews use it. Without it, the Vercel production domain is used.
+3. **Settings → Environment Variables:** add the three Supabase variables from [Set up Supabase](#set-up-supabase-once), then **Redeploy** so the build picks them up.
+4. Optional: with a custom domain, also set `NEXT_PUBLIC_SITE_URL` (e.g. `https://huurbaken.nl`) so canonical URLs, the sitemap and link previews use it. Without it, the Vercel production domain is used.
 
-Leads appear in the project's **Logs** tab on Vercel as `[lead] new lead {...}`.
+New leads then appear on `https://<your-domain>/admin`. Without the Supabase variables the site still works, and leads show up in the project's **Logs** tab as `[lead] …`.
 
 ## Project structure
 
@@ -125,6 +178,7 @@ Leads appear in the project's **Logs** tab on Vercel as `[lead] new lead {...}`.
 brand/               logo SVGs, favicon and app icons (source of truth)
 src/
   app/[lang]/        pages and the root layout, one tree for both languages
+  app/admin/         the team's leads page and sign-in (its own root layout, English only)
   app/[lang]/opengraph-image.tsx  link preview image, one per language
   app/global-not-found.tsx  the 404 page
   app/sitemap.ts, robots.ts, manifest.ts  /sitemap.xml, /robots.txt, web app manifest
@@ -139,8 +193,13 @@ src/
     faq-list.tsx, final-cta.tsx, json-ld.tsx, property-icon.tsx, logo.tsx   shared pieces
   i18n/              locale config, route map, dictionary loader, nl/en messages
   lib/               company details, SEO helpers, property types, photo URLs
-  lib/leads/         lead schema (Zod) and the server action
-  proxy.ts           redirects locale-less URLs to /nl or /en
+  lib/leads/         lead schema (Zod), the server action, lead statuses
+  lib/supabase/      Supabase clients (session and secret), env, types, the /admin proxy check
+  proxy.ts           redirects locale-less URLs to /nl or /en; guards /admin
+supabase/
+  migrations/        the database: leads, admins, row level security
+  seed.sql           local sample data and a local admin (never runs on the cloud project)
+  config.toml        settings for the local Supabase (`supabase start`)
 ```
 
 ## Brand
