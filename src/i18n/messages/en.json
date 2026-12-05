@@ -1,0 +1,18 @@
+{
+  "meta": {
+    "title": "Huurbaken — We buy rented homes and buildings",
+    "description": "Selling a rented home or apartment building? Huurbaken buys directly from owners, tenants included. Leave your details and we'll contact you within one working day."
+  },
+  "common": {
+    "skipToContent": "Skip to content",
+    "languageSwitch": "Change language",
+    "homeLink": "Huurbaken home"
+  },
+  "home": {
+    "eyebrow": "Direct buyer of rented property",
+    "title": "Sell your rented property, tenants and all.",
+    "lead": "Huurbaken buys rented homes and apartment buildings directly from their owners. No viewings, no vacant possession needed, no agent fees.",
+    "cta": "Request a free offer",
+    "note": "Site under construction. This is the first build."
+  }
+}
