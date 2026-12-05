@@ -21,6 +21,9 @@
   },
   "nav": {
     "label": "Hoofdmenu",
+    "short": {
+      "faq": "Vragen"
+    },
     "cta": "Gratis bod aanvragen",
     "ctaNote": "Gratis en vrijblijvend. Reactie binnen 1 werkdag.",
     "menuOpen": "Menu openen",
@@ -38,10 +41,174 @@
     "demo": "Fictief bedrijf. Demowebsite met uitsluitend testgegevens."
   },
   "home": {
-    "eyebrow": "Directe koper van verhuurd vastgoed",
-    "title": "Verkoop uw verhuurde vastgoed, met huurders en al.",
-    "lead": "Huurbaken koopt verhuurde woningen en appartementencomplexen rechtstreeks van eigenaren. Geen bezichtigingen, geen leegstand nodig, geen makelaarskosten.",
-    "cta": "Vraag een vrijblijvend bod aan",
-    "note": "Website in aanbouw. Dit is de eerste versie."
+    "hero": {
+      "eyebrow": "Directe koper van verhuurd vastgoed",
+      "title": "Verkoop uw verhuurde woning. Uw huurders blijven.",
+      "lead": "Huurbaken koopt verhuurde woningen en appartementencomplexen rechtstreeks van de eigenaar. Geen bezichtigingen, niet eerst leeg opleveren en geen makelaarskosten. Wel een eerlijk bod binnen 48 uur.",
+      "start": "Wat wilt u verkopen?",
+      "startHint": "Kies er een om te beginnen. Het duurt ongeveer 2 minuten.",
+      "points": ["Gratis en vrijblijvend", "Geen makelaarskosten", "Bod binnen 48 uur"],
+      "imageAlt": "Bakstenen appartementengebouw met balkons in de zon",
+      "badgeTitle": "Verkocht inclusief huurders",
+      "badgeText": "Elk huurcontract loopt ongewijzigd door"
+    },
+    "propertyTypes": {
+      "apartment": "Appartement",
+      "house": "Woonhuis",
+      "building": "Apparte\u00admenten\u00adcomplex",
+      "portfolio": "Portefeuille"
+    },
+    "stats": {
+      "label": "Huurbaken in cijfers",
+      "items": [
+        {
+          "value": "1.850+",
+          "label": "verhuurde woningen gekocht"
+        },
+        {
+          "value": "48 uur",
+          "label": "tot u een bod heeft"
+        },
+        {
+          "value": "€ 0",
+          "label": "makelaarskosten voor u"
+        },
+        {
+          "value": "4,8/5",
+          "label": "gemiddelde waardering van verkopers"
+        }
+      ]
+    },
+    "steps": {
+      "eyebrow": "Zo werkt het",
+      "title": "Verkocht in drie stappen",
+      "lead": "Geen verkoopadvertentie, geen bezichtigingen, geen onzekerheid. U heeft van begin tot eind met één koper te maken.",
+      "items": [
+        {
+          "title": "Vertel ons over uw pand",
+          "text": "Vul het korte formulier in of bel ons. Het adres, het aantal eenheden en de huidige huren zijn genoeg om te beginnen."
+        },
+        {
+          "title": "Binnen 48 uur een vast bod",
+          "text": "We beoordelen het pand, vaak zonder bezichtiging, en sturen u een schriftelijk bod. Gratis en vrijblijvend."
+        },
+        {
+          "title": "Tekenen bij de notaris en uitbetaald",
+          "text": "U kiest de datum. Wij regelen de papieren en informeren uw huurders. Op de dag van overdracht staat het geld op uw rekening."
+        }
+      ],
+      "cta": "Meer over hoe het werkt"
+    },
+    "types": {
+      "eyebrow": "Wat wij kopen",
+      "title": "Elk type verhuurd vastgoed",
+      "lead": "Van één verhuurd appartement tot een complete portefeuille, in elke staat en met de huurders erin.",
+      "items": {
+        "apartment": {
+          "title": "Verhuurde appartementen",
+          "text": "Losse appartementen of meerdere in één gebouw, ook met langlopende huurcontracten of huurachterstand.",
+          "alt": "Lichte woonkamer met visgraatvloer in een verhuurd appartement"
+        },
+        "house": {
+          "title": "Verhuurde woonhuizen",
+          "text": "Vrijstaande woningen, twee-onder-een-kappers en tussenwoningen met huurders, met een marktconforme of juist lage huur.",
+          "alt": "Gezinswoning van rode baksteen"
+        },
+        "building": {
+          "title": "Appartementencomplexen",
+          "text": "Hele gebouwen van 3 tot meer dan 100 eenheden, ook met winkels op de begane grond.",
+          "alt": "Modern appartementengebouw met balkons"
+        },
+        "portfolio": {
+          "title": "Portefeuilles",
+          "text": "Meerdere panden tegelijk, verspreid over verschillende steden. Eén koper, één proces, één overdrachtsdatum.",
+          "alt": "Rij kleurrijke rijtjeshuizen"
+        }
+      },
+      "cardCta": "Bod aanvragen",
+      "cta": "Bekijk alles wat wij kopen"
+    },
+    "benefits": {
+      "eyebrow": "Waarom eigenaren voor ons kiezen",
+      "title": "Verhuurd vastgoed verkopen, zonder gedoe",
+      "items": [
+        {
+          "title": "Uw huurders blijven",
+          "text": "U hoeft het pand niet eerst leeg te krijgen. Elk huurcontract loopt gewoon door en wij stellen ons persoonlijk voor aan uw huurders."
+        },
+        {
+          "title": "Geen bezichtigingen",
+          "text": "We beoordelen op basis van documenten en hooguit één kort bezoek, zodat uw huurders niet gestoord worden."
+        },
+        {
+          "title": "Geen makelaarskosten",
+          "text": "U doet rechtstreeks zaken met ons. Het bod dat u accepteert, is het bedrag dat u ontvangt."
+        },
+        {
+          "title": "Zekerheid van verkoop",
+          "text": "We kopen met eigen vermogen. Geen financieringsvoorbehoud, geen kopers die op het laatste moment afhaken."
+        },
+        {
+          "title": "U kiest de datum",
+          "text": "Overdracht over twee weken of over zes maanden: wat het beste bij uw plannen past."
+        },
+        {
+          "title": "Elke staat",
+          "text": "Achterstallig onderhoud, huurachterstand of een lastige huurrelatie? We nemen het pand zoals het is."
+        }
+      ]
+    },
+    "testimonials": {
+      "eyebrow": "Verkopers over Huurbaken",
+      "title": "Eigenaren die aan ons verkochten",
+      "items": [
+        {
+          "quote": "Ik verhuurde mijn appartement in Leipzig al twaalf jaar en zag op tegen de verkoop. Huurbaken deed binnen twee dagen een bod en mijn huurder kon gewoon blijven wonen.",
+          "name": "Marieke de Vries",
+          "detail": "Verkocht 1 appartement in Leipzig"
+        },
+        {
+          "quote": "We erfden een gebouw met acht verhuurde eenheden. Eén koper in plaats van acht losse verkopen heeft ons maanden gescheeld.",
+          "name": "Thomas Becker",
+          "detail": "Verkocht een complex met 8 eenheden in Dortmund"
+        },
+        {
+          "quote": "Duidelijke communicatie, een eerlijke prijs en geen verrassingen bij de notaris. Precies wat je wilt als je verkoopt.",
+          "name": "Sanne Jansen",
+          "detail": "Verkocht 3 woonhuizen in Arnhem"
+        }
+      ],
+      "rating": "Beoordeeld met 5 van de 5 sterren",
+      "note": "Voorbeeldreviews van fictieve verkopers."
+    },
+    "faq": {
+      "eyebrow": "Vragen",
+      "title": "Veelgestelde vragen",
+      "items": [
+        {
+          "q": "Moeten mijn huurders vertrekken?",
+          "a": "Nee. Wij kopen inclusief huurders. Huurcontracten lopen ongewijzigd door en uw huurders behouden al hun rechten."
+        },
+        {
+          "q": "Wat kost verkopen aan Huurbaken mij?",
+          "a": "Niets. Ons bod is gratis en vrijblijvend en u betaalt geen makelaarskosten. De kosten koper bij de notaris zijn voor ons."
+        },
+        {
+          "q": "Hoe bepaalt Huurbaken de prijs?",
+          "a": "We kijken naar de locatie, de huidige huren, de staat van het gebouw en recente verkopen in de buurt. Bij elk bod leggen we uit hoe we tot dat bedrag komen."
+        },
+        {
+          "q": "Hoe snel kan de verkoop rond zijn?",
+          "a": "U heeft binnen 48 uur een bod. Daarna kan de overdracht bij de notaris al binnen twee weken plaatsvinden, of later als u dat wilt."
+        }
+      ],
+      "more": "Bekijk alle vragen"
+    },
+    "finalCta": {
+      "title": "Benieuwd wat uw pand ons waard is?",
+      "text": "Laat uw gegevens achter en we nemen binnen één werkdag contact met u op. Gratis en vrijblijvend.",
+      "cta": "Vraag een gratis bod aan",
+      "call": "Liever bellen?"
+    }
   }
 }

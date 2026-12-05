@@ -21,6 +21,9 @@
   },
   "nav": {
     "label": "Main navigation",
+    "short": {
+      "faq": "FAQ"
+    },
     "cta": "Get a free offer",
     "ctaNote": "Free and without obligation. Reply within 1 working day.",
     "menuOpen": "Open menu",
@@ -38,10 +41,174 @@
     "demo": "Fictional company. Demo website with test data only."
   },
   "home": {
-    "eyebrow": "Direct buyer of rented property",
-    "title": "Sell your rented property, tenants and all.",
-    "lead": "Huurbaken buys rented homes and apartment buildings directly from their owners. No viewings, no vacant possession needed, no agent fees.",
-    "cta": "Request a free offer",
-    "note": "Site under construction. This is the first build."
+    "hero": {
+      "eyebrow": "Direct buyer of rented property",
+      "title": "Sell your rented property. Your tenants stay.",
+      "lead": "Huurbaken buys rented homes and apartment buildings directly from their owners. No viewings, no need to empty the property, no agent fees. Just a fair offer within 48 hours.",
+      "start": "What would you like to sell?",
+      "startHint": "Pick one to start. It takes about 2 minutes.",
+      "points": ["Free and without obligation", "No agent fees", "Offer within 48 hours"],
+      "imageAlt": "Brick apartment building with balconies on a sunny day",
+      "badgeTitle": "Sold with tenants in place",
+      "badgeText": "Every lease continues unchanged"
+    },
+    "propertyTypes": {
+      "apartment": "Apartment",
+      "house": "House",
+      "building": "Apartment building",
+      "portfolio": "Portfolio"
+    },
+    "stats": {
+      "label": "Huurbaken in numbers",
+      "items": [
+        {
+          "value": "1,850+",
+          "label": "rented homes bought"
+        },
+        {
+          "value": "48 h",
+          "label": "until you have an offer"
+        },
+        {
+          "value": "€0",
+          "label": "agent fees for you"
+        },
+        {
+          "value": "4.8/5",
+          "label": "average seller rating"
+        }
+      ]
+    },
+    "steps": {
+      "eyebrow": "How it works",
+      "title": "Sold in three steps",
+      "lead": "No listing, no viewings, no uncertainty. You deal with one buyer from start to finish.",
+      "items": [
+        {
+          "title": "Tell us about your property",
+          "text": "Fill in the short form or call us. The address, the number of units and the current rents are enough to start."
+        },
+        {
+          "title": "Get a firm offer within 48 hours",
+          "text": "We assess the property, often without a visit, and send you a written offer. Free and without obligation."
+        },
+        {
+          "title": "Sign at the notary and get paid",
+          "text": "You pick the date. We handle the paperwork and inform your tenants. The money is in your account on transfer day."
+        }
+      ],
+      "cta": "More about how it works"
+    },
+    "types": {
+      "eyebrow": "What we buy",
+      "title": "Every kind of rented property",
+      "lead": "From one rented apartment to a complete portfolio, in any condition and with the tenants in place.",
+      "items": {
+        "apartment": {
+          "title": "Rented apartments",
+          "text": "Single units or several apartments in one building, including long-term leases or rent arrears.",
+          "alt": "Bright living room with herringbone floor in a rented apartment"
+        },
+        "house": {
+          "title": "Rented houses",
+          "text": "Detached, semi-detached and terraced houses with tenants, whether the rent is at market level or well below it.",
+          "alt": "Red-brick family house"
+        },
+        "building": {
+          "title": "Apartment buildings",
+          "text": "Whole buildings from 3 to more than 100 units, including mixed use with shops on the ground floor.",
+          "alt": "Modern apartment building with balconies"
+        },
+        "portfolio": {
+          "title": "Portfolios",
+          "text": "Several properties at once, spread over different cities. One buyer, one process, one closing date.",
+          "alt": "Row of colorful terraced houses"
+        }
+      },
+      "cardCta": "Get an offer",
+      "cta": "See everything we buy"
+    },
+    "benefits": {
+      "eyebrow": "Why owners choose us",
+      "title": "Selling rented property, without the hassle",
+      "items": [
+        {
+          "title": "Your tenants stay",
+          "text": "No need to empty the property first. Every lease continues as it is, and we introduce ourselves to your tenants personally."
+        },
+        {
+          "title": "No viewings",
+          "text": "We assess from documents and one short visit at most, so your tenants are not disturbed."
+        },
+        {
+          "title": "No agent fees",
+          "text": "You deal with us directly. The offer you accept is the amount you receive."
+        },
+        {
+          "title": "Certainty of sale",
+          "text": "We buy with our own capital. No financing conditions, no buyers backing out at the last minute."
+        },
+        {
+          "title": "You choose the date",
+          "text": "Transfer in two weeks or in six months, whatever fits your plans best."
+        },
+        {
+          "title": "Any condition",
+          "text": "Overdue maintenance, rent arrears or a difficult tenancy? We take the property as it is."
+        }
+      ]
+    },
+    "testimonials": {
+      "eyebrow": "Sellers about Huurbaken",
+      "title": "Owners who sold to us",
+      "items": [
+        {
+          "quote": "I had rented out my apartment in Leipzig for twelve years and was dreading the sale. Huurbaken made an offer within two days and my tenant could simply stay.",
+          "name": "Marieke de Vries",
+          "detail": "Sold 1 apartment in Leipzig"
+        },
+        {
+          "quote": "We inherited a building with eight rented units. Selling to one buyer instead of eight separate sales saved us months.",
+          "name": "Thomas Becker",
+          "detail": "Sold an 8-unit building in Dortmund"
+        },
+        {
+          "quote": "Clear communication, a fair price and no surprises at the notary. Exactly what you want when you sell.",
+          "name": "Sanne Jansen",
+          "detail": "Sold 3 houses in Arnhem"
+        }
+      ],
+      "rating": "Rated 5 out of 5",
+      "note": "Example reviews from fictional sellers."
+    },
+    "faq": {
+      "eyebrow": "Questions",
+      "title": "Frequently asked questions",
+      "items": [
+        {
+          "q": "Do my tenants have to leave?",
+          "a": "No. We buy with the tenants in place. Leases continue unchanged and your tenants keep all their rights."
+        },
+        {
+          "q": "What does selling to Huurbaken cost me?",
+          "a": "Nothing. Our offer is free and without obligation, and you pay no agent fees. The buyer's costs at the notary are for us."
+        },
+        {
+          "q": "How do you decide on the price?",
+          "a": "We look at the location, the current rents, the condition of the building and recent sales nearby. With every offer we explain how we arrived at it."
+        },
+        {
+          "q": "How quickly can the sale be completed?",
+          "a": "You have an offer within 48 hours. After that, the transfer at the notary can happen in as little as two weeks, or later if you prefer."
+        }
+      ],
+      "more": "See all questions"
+    },
+    "finalCta": {
+      "title": "Curious what your property is worth to us?",
+      "text": "Leave your details and we'll contact you within one working day. Free and without obligation.",
+      "cta": "Request a free offer",
+      "call": "Prefer to talk?"
+    }
   }
 }

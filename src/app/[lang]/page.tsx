@@ -1,23 +1,29 @@
-import { ButtonLink } from "@/components/ui/button";
-import { Container } from "@/components/ui/container";
+import { Benefits } from "@/components/home/benefits";
+import { FaqPreview } from "@/components/home/faq-preview";
+import { FinalCta } from "@/components/home/final-cta";
+import { Hero } from "@/components/home/hero";
+import { PropertyTypes } from "@/components/home/property-types";
+import { Stats } from "@/components/home/stats";
+import { Steps } from "@/components/home/steps";
+import { Testimonials } from "@/components/home/testimonials";
 import { getDictionary, getLocale } from "@/i18n/dictionaries";
 import { href } from "@/i18n/routes";
 
 export default async function HomePage() {
   const locale = await getLocale();
-  const { home } = await getDictionary();
+  const dict = await getDictionary();
+  const sellHref = href(locale, "sell");
 
   return (
-    <Container as="section" className="py-20 sm:py-28">
-      <p className="text-sm font-semibold tracking-wide text-brick uppercase">{home.eyebrow}</p>
-      <h1 className="mt-4 max-w-3xl text-4xl font-semibold tracking-tight text-balance sm:text-6xl">
-        {home.title}
-      </h1>
-      <p className="mt-6 max-w-2xl text-lg text-slate sm:text-xl">{home.lead}</p>
-      <ButtonLink href={href(locale, "sell")} size="lg" className="mt-10">
-        {home.cta}
-      </ButtonLink>
-      <p className="mt-16 text-sm text-slate">{home.note}</p>
-    </Container>
+    <>
+      <Hero dict={dict} sellHref={sellHref} />
+      <Stats dict={dict} />
+      <Steps dict={dict} moreHref={href(locale, "howItWorks")} />
+      <PropertyTypes dict={dict} sellHref={sellHref} moreHref={href(locale, "whatWeBuy")} />
+      <Benefits dict={dict} />
+      <Testimonials dict={dict} />
+      <FaqPreview dict={dict} moreHref={href(locale, "faq")} />
+      <FinalCta dict={dict} sellHref={sellHref} />
+    </>
   );
 }

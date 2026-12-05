@@ -12,7 +12,8 @@ Built for the Marstark 24-hour build challenge. All content and data are fiction
 | Area      | Choice                                                                                                                  |
 | --------- | ----------------------------------------------------------------------------------------------------------------------- |
 | Framework | [Next.js 16](https://nextjs.org) (App Router, Cache Components), React 19, TypeScript                                   |
-| Styling   | Tailwind CSS 4                                                                                                          |
+| Styling   | Tailwind CSS 4, [Lucide](https://lucide.dev) icons                                                                      |
+| Images    | Free [Unsplash](https://unsplash.com/license) photos, resized and served as AVIF/WebP by `next/image`                   |
 | i18n      | Built-in Next.js routing: `app/[lang]` root segment, `next/root-params`, JSON dictionaries, locale-detecting `proxy.ts` |
 | Hosting   | Vercel (HTTPS)                                                                                                          |
 
@@ -23,6 +24,16 @@ Built for the Marstark 24-hour build challenge. All content and data are fiction
 - Texts live in [`src/i18n/messages/nl.json`](src/i18n/messages/nl.json) and [`en.json`](src/i18n/messages/en.json). The Dutch file is type-checked against the English one, so a missing translation fails the build.
 - URLs are translated too: `/nl/verkopen` ↔ `/en/sell`, `/nl/over-ons` ↔ `/en/about`. The map lives in [`src/i18n/routes.ts`](src/i18n/routes.ts); page folders use the English slug and `next.config.ts` rewrites the Dutch slugs onto them. A wrong-language slug (`/nl/sell`) redirects to the right one, so every page has exactly one URL per language.
 - The switch ([`src/components/language-switcher.tsx`](src/components/language-switcher.tsx)) takes you to the same page in the other language (using that route map) and remembers the choice in a cookie.
+
+## The home page
+
+Everything on the home page points to one action: leaving your details.
+
+- The hero is step 1 of the lead form. Picking a property type (apartment, house, apartment building, portfolio) opens the form with that type already filled in (`/nl/verkopen?type=building`).
+- The sections below answer the questions an owner has before they fill it in: how it works, what you buy, why sell to you, who has sold before, and the top FAQs. Each ends in a way to the form.
+- On phones a "Get a free offer" bar stays at the bottom of the screen.
+
+Reviews, numbers and names are fictional test data.
 
 ## Run locally
 
@@ -50,8 +61,13 @@ brand/               logo SVGs, favicon and app icons (source of truth)
 src/
   app/[lang]/        pages and the root layout, one tree for both languages
   app/icon.svg …     favicon / app icons served by Next.js
-  components/        shared UI (logo.tsx renders the logo inline)
-  i18n/              locale config, dictionary loader, nl/en messages
+  components/
+    home/            home page sections (hero, steps, what we buy, reviews, FAQ, …)
+    layout/          header, mobile menu, footer, phone CTA bar
+    ui/              buttons, container, section heading
+    logo.tsx         renders the logo inline
+  i18n/              locale config, route map, dictionary loader, nl/en messages
+  lib/               company details, property types, photo URLs
   proxy.ts           redirects locale-less URLs to /nl or /en
 ```
 

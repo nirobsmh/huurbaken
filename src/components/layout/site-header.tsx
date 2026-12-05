@@ -14,6 +14,9 @@ const NAV: RouteKey[] = ["howItWorks", "whatWeBuy", "about", "faq", "contact"];
 
 export function SiteHeader({ locale, dict }: { locale: Locale; dict: Dictionary }) {
   const items = NAV.map((key) => ({ href: href(locale, key), label: dict.pages[key] }));
+  // The desktop bar uses short labels where the page name is long ("Veelgestelde vragen"),
+  // so the Dutch header fits on one line from 1024px up.
+  const short: Partial<Record<RouteKey, string>> = dict.nav.short;
   const cta = { href: href(locale, "sell"), label: dict.nav.cta };
 
   return (
@@ -26,24 +29,24 @@ export function SiteHeader({ locale, dict }: { locale: Locale; dict: Dictionary 
         aria-hidden="true"
         className="absolute inset-0 -z-10 bg-sand/90 backdrop-blur-md supports-[backdrop-filter]:bg-sand/75"
       />
-      <Container className="flex h-16 items-center gap-2 sm:gap-4 lg:h-20">
+      <Container className="flex h-16 items-center gap-2 sm:gap-4 lg:h-20 lg:gap-3 xl:gap-4">
         <Link
           href={href(locale, "home")}
           aria-label={dict.common.homeLink}
           className="mr-auto shrink-0 rounded-sm"
         >
-          <Logo title="" className="h-6 w-auto min-[400px]:h-7 sm:h-8 lg:h-9" />
+          <Logo title="" className="h-6 w-auto min-[400px]:h-7 sm:h-8 xl:h-9" />
         </Link>
 
         <nav aria-label={dict.nav.label} className="hidden lg:block">
           <ul className="flex items-center gap-1">
-            {items.map((item) => (
-              <li key={item.href}>
+            {NAV.map((key, i) => (
+              <li key={key}>
                 <NavLink
-                  href={item.href}
-                  className="rounded-full px-3 py-2 text-[0.95rem] font-medium text-navy/80 transition-colors hover:bg-navy/5 hover:text-navy data-active:text-brick"
+                  href={items[i].href}
+                  className="rounded-full px-2 py-2 text-[0.95rem] font-medium whitespace-nowrap text-navy/80 transition-colors hover:bg-navy/5 hover:text-navy data-active:text-brick xl:px-3"
                 >
-                  {item.label}
+                  {short[key] ?? items[i].label}
                 </NavLink>
               </li>
             ))}
@@ -54,7 +57,7 @@ export function SiteHeader({ locale, dict }: { locale: Locale; dict: Dictionary 
 
         {/* Wrapper carries the breakpoint: ButtonLink's own inline-flex would override `hidden`. */}
         <div className="hidden sm:block">
-          <ButtonLink href={cta.href} size="sm">
+          <ButtonLink href={cta.href} size="sm" className="whitespace-nowrap">
             {cta.label}
           </ButtonLink>
         </div>
