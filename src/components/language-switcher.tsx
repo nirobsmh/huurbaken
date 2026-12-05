@@ -17,7 +17,7 @@ export function LanguageSwitcher({ current, label }: Props) {
 
   return (
     <nav aria-label={label}>
-      <ul className="flex items-center rounded-full border border-current/20 p-0.5 text-sm font-medium">
+      <ul className="flex items-center rounded-full border border-navy/15 bg-white/60 p-0.5 text-sm font-medium">
         {locales.map((locale) => {
           const active = locale === current;
           return (
@@ -32,7 +32,7 @@ export function LanguageSwitcher({ current, label }: Props) {
                   document.cookie = `${LOCALE_COOKIE}=${locale}; path=/; max-age=${ONE_YEAR}; samesite=lax`;
                 }}
                 className={`block rounded-full px-3 py-1 uppercase transition-colors ${
-                  active ? "bg-foreground text-background" : "hover:bg-current/10"
+                  active ? "bg-navy text-sand" : "text-navy hover:bg-navy/10"
                 }`}
               >
                 <span className="sr-only">{localeNames[locale]}</span>

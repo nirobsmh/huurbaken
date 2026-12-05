@@ -5,18 +5,18 @@ export default async function HomePage() {
 
   return (
     <section className="mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-28">
-      <p className="text-sm font-semibold tracking-wide uppercase opacity-70">{home.eyebrow}</p>
+      <p className="text-sm font-semibold tracking-wide text-brick uppercase">{home.eyebrow}</p>
       <h1 className="mt-4 max-w-3xl text-4xl font-semibold tracking-tight text-balance sm:text-6xl">
         {home.title}
       </h1>
-      <p className="mt-6 max-w-2xl text-lg opacity-80 sm:text-xl">{home.lead}</p>
+      <p className="mt-6 max-w-2xl text-lg text-slate sm:text-xl">{home.lead}</p>
       <a
         href="#"
-        className="mt-10 inline-flex rounded-full bg-foreground px-6 py-3 font-medium text-background transition-opacity hover:opacity-90"
+        className="mt-10 inline-flex rounded-full bg-brick px-6 py-3 font-medium text-white transition-colors hover:bg-brick-dark"
       >
         {home.cta}
       </a>
-      <p className="mt-16 text-sm opacity-60">{home.note}</p>
+      <p className="mt-16 text-sm text-slate">{home.note}</p>
     </section>
   );
 }

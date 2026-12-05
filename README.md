@@ -45,13 +45,59 @@ Open http://localhost:3000. You'll be redirected to `/nl` or `/en`.
 ## Project structure
 
 ```
+brand/               logo SVGs, favicon and app icons (source of truth)
 src/
   app/[lang]/        pages and the root layout, one tree for both languages
-  components/        shared UI
+  app/icon.svg …     favicon / app icons served by Next.js
+  components/        shared UI (logo.tsx renders the logo inline)
   i18n/              locale config, dictionary loader, nl/en messages
   proxy.ts           redirects locale-less URLs to /nl or /en
 ```
 
 ## Brand
 
-Logo files, colors and fonts: _added in the next step_.
+<p>
+  <img src="brand/huurbaken-logo.svg" alt="Huurbaken logo" height="56">
+  &nbsp;&nbsp;
+  <img src="brand/huurbaken-icon.svg" alt="Huurbaken app icon" height="56">
+</p>
+
+**Idea.** _Huur_ means rent, _baken_ means beacon. The mark is a rented house with its door lit and light rays at the roof peak: a clear, trusted signal for owners who want to sell. The lit doorway is also the brand's one accent color, so the brick tone always means "this is where you act".
+
+### Logo files
+
+| File                                                                     | Use                                 |
+| ------------------------------------------------------------------------ | ----------------------------------- |
+| [`brand/huurbaken-logo.svg`](brand/huurbaken-logo.svg)                   | Primary logo, for light backgrounds |
+| [`brand/huurbaken-logo-reversed.svg`](brand/huurbaken-logo-reversed.svg) | Logo for dark (navy) backgrounds    |
+| [`brand/huurbaken-mark.svg`](brand/huurbaken-mark.svg)                   | Mark only, for tight spaces         |
+| [`brand/huurbaken-icon.svg`](brand/huurbaken-icon.svg)                   | App icon / SVG favicon (navy tile)  |
+| [`brand/favicon.ico`](brand/favicon.ico)                                 | Favicon, 16 + 32 + 48 px            |
+| [`brand/apple-touch-icon.png`](brand/apple-touch-icon.png)               | iOS home screen, 180 px             |
+| `brand/icon-192.png`, `icon-512.png`, `icon-maskable-512.png`            | Web app manifest icons              |
+
+The wordmark is Fraunces SemiBold converted to outlines, so the SVGs render identically without the font installed.
+
+### Colors
+
+| Swatch                                            | Name       | Hex       | Role                                                 |
+| ------------------------------------------------- | ---------- | --------- | ---------------------------------------------------- |
+| ![](https://placehold.co/24x24/13293D/13293D.png) | Ink Navy   | `#13293D` | Primary text, logo, dark sections. Trust, stability. |
+| ![](https://placehold.co/24x24/B8492A/B8492A.png) | Brick      | `#B8492A` | Calls to action and accents. Warm, "home".           |
+| ![](https://placehold.co/24x24/9C3B21/9C3B21.png) | Brick Dark | `#9C3B21` | Hover / pressed state of Brick                       |
+| ![](https://placehold.co/24x24/E07A55/E07A55.png) | Ember      | `#E07A55` | Decorative accent on navy only (beacon rays)         |
+| ![](https://placehold.co/24x24/F6F1E9/F6F1E9.png) | Sand       | `#F6F1E9` | Page background. Warmer than plain white.            |
+| ![](https://placehold.co/24x24/E8DFD0/E8DFD0.png) | Stone      | `#E8DFD0` | Borders, alternate section background                |
+| ![](https://placehold.co/24x24/56677A/56677A.png) | Slate      | `#56677A` | Secondary text                                       |
+| ![](https://placehold.co/24x24/45704F/45704F.png) | Sage       | `#45704F` | Success / confirmation states                        |
+
+Contrast (WCAG): Navy on Sand 13.2:1, white on Brick 5.2:1, Slate on Sand 5.2:1, Sage on Sand 5.1:1. Every text pairing passes AA.
+
+### Fonts
+
+| Font                                                   | Use                      | Why                                                                               |
+| ------------------------------------------------------ | ------------------------ | --------------------------------------------------------------------------------- |
+| [Fraunces](https://fonts.google.com/specimen/Fraunces) | Headings, wordmark (600) | A warm, slightly old-style serif: established and trustworthy, not corporate-cold |
+| [Inter](https://fonts.google.com/specimen/Inter)       | Body text, UI, forms     | Very legible at small sizes and on phones, so forms are easy to read              |
+
+Both are open-source (SIL OFL) Google Fonts, self-hosted at build time with `next/font`.

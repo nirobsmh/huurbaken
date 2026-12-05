@@ -1,24 +1,47 @@
 @import "tailwindcss";
 
-/* Placeholder tokens; the Huurbaken palette and fonts replace these in the brand step. */
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/*
+ * Huurbaken brand tokens.
+ * Ink Navy carries trust, Brick is the "lit doorway" accent used for calls to action,
+ * Sand keeps the page warm instead of clinical white.
+ */
+@theme {
+  --color-navy: #13293d;
+  --color-navy-800: #1d3a54;
+  --color-brick: #b8492a;
+  --color-brick-dark: #9c3b21;
+  --color-ember: #e07a55;
+  --color-sand: #f6f1e9;
+  --color-stone: #e8dfd0;
+  --color-slate: #56677a;
+  --color-sage: #45704f;
+  --color-white: #ffffff;
+
+  --font-display: var(--font-fraunces), ui-serif, Georgia, serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-}
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family:
-    ui-sans-serif,
-    system-ui,
-    -apple-system,
-    "Segoe UI",
-    Roboto,
-    sans-serif;
+  body {
+    @apply bg-sand font-sans text-navy;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-display;
+    font-optical-sizing: auto;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-brick;
+  }
+
+  ::selection {
+    @apply bg-brick text-white;
+  }
 }
